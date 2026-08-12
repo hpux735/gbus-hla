@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "apiVersion": "1.0.0",
+  "author": "GBus Protocol",
+  "description": "High-level analyzer for the GE Appliances GEA2/GEA3 (gbus) serial protocol",
+  "name": "GE Appliances GBus Protocol Analyzer",
+  "extensions": {
+    "GBus Analyzer": {
+      "type": "HighLevelAnalyzer",
+      "entryPoint": "HighLevelAnalyzer.GbusHLA"
+    }
+  }
+}
