@@ -55,6 +55,8 @@ ERD payloads are decoded using the GE Appliance ERD definitions. Recognized type
 | `raw` | Hex bytes |
 | bit fields | Bit range extracted and mapped |
 
+Values are also **scaled** when the definition indicates a scale factor. For example, setpoint temperatures are stored in tenths of a degree (`x 10`), so a raw value of `1200` is displayed as `120.0`. Scale factors are extracted from field names (`"Volts x 100"`, `"DegreesFx10"`) and descriptions (`"degrees F x 10"`, `"in hundredths"`).
+
 Multi-field ERDs are decoded field by field (e.g. Clock Time → `Hours=14, Minutes=27, Seconds=45`).
 
 ### Timeline Sub-Frames

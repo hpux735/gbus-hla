@@ -313,7 +313,11 @@ class GbusHLA(HighLevelAnalyzer):
 
         if t in ('u8', 'u16', 'u32', 'i8', 'i16', 'i32'):
             signed = t.startswith('i')
-            return str(int.from_bytes(chunk, 'big', signed=signed))
+            ival = int.from_bytes(chunk, 'big', signed=signed)
+            scale = f.get('sc')
+            if scale:
+                return self._format_scaled(ival / scale, scale)
+            return str(ival)
 
         if t == 'bool':
             if 'b' in f:
@@ -327,6 +331,16 @@ class GbusHLA(HighLevelAnalyzer):
             return chunk.hex(' ')
 
         return chunk.hex(' ')
+
+    @staticmethod
+    def _format_scaled(value, scale):
+        decimals = {10.0: 1, 100.0: 2, 1000.0: 3}.get(scale, 2)
+        s = '{:.{}f}'.format(value, decimals)
+        if '.' in s:
+            s = s.rstrip('0')
+            if s.endswith('.'):
+                s += '0'
+        return s
 
     def _emit_payload_frames(self, cmd, payload, times):
         frames = []

@@ -1,7 +1,8 @@
 # Auto-generated from GE Appliances public-appliance-api-documentation.
 # Regenerate with: python3 generate_erd_definitions.py
 #
-# Field dict keys: n=name, t=type, o=offset, s=size, v=enum values, b=(bit_offset, bit_size)
+# Field dict keys: n=name, t=type, o=offset, s=size, v=enum values,
+#                  b=(bit_offset, bit_size), sc=scale divisor
 
 ERD_DEFS = {
     0x0001: {'name': 'Model Number', 'data': [
@@ -34,7 +35,7 @@ ERD_DEFS = {
         {'n': 'Sound Level', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Off/Mute', 1: 'Low', 2: 'Medium', 3: 'High'}},
     ]},
     0x000E: {'name': 'Line Input Voltage', 'data': [
-        {'n': 'Line Input Voltage Volts x 100 (volts)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Line Input Voltage Volts x 100 (volts)', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x0030: {'name': 'Ready to Enter Boot Loader', 'data': [
         {'n': 'Ready to enter boot loader state', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Unknown 1', 1: 'Unknown 2', 2: 'Not ready to enter boot loader', 3: 'Ready to enter boot loader'}},
@@ -43,7 +44,7 @@ ERD_DEFS = {
         {'n': 'Reset Time (seconds)', 't': 'u8', 'o': 0, 's': 1},
     ]},
     0x0034: {'name': 'System Current', 'data': [
-        {'n': 'System Current AMPS x 100 (amps)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'System Current AMPS x 100 (amps)', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x0035: {'name': 'Personality (32-bit)', 'data': [
         {'n': 'Personality', 't': 'u32', 'o': 0, 's': 4},
@@ -265,9 +266,9 @@ ERD_DEFS = {
         {'n': 'Swap.Used (megabytes)', 't': 'u32', 'o': 12, 's': 4},
     ]},
     0x0705: {'name': 'Linux Diagnostics - Load Averages', 'data': [
-        {'n': '1 Minute (load average x 100)', 't': 'u16', 'o': 0, 's': 2},
-        {'n': '5 Minute (load average x 100)', 't': 'u16', 'o': 2, 's': 2},
-        {'n': '15 Minute (load average x 100)', 't': 'u16', 'o': 4, 's': 2},
+        {'n': '1 Minute (load average x 100)', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
+        {'n': '5 Minute (load average x 100)', 't': 'u16', 'o': 2, 's': 2, 'sc': 100.0},
+        {'n': '15 Minute (load average x 100)', 't': 'u16', 'o': 4, 's': 2, 'sc': 100.0},
     ]},
     0x0706: {'name': 'Linux Diagnostics - Uptime', 'data': [
         {'n': 'Uptime (minutes)', 't': 'u32', 'o': 0, 's': 4},
@@ -617,7 +618,7 @@ ERD_DEFS = {
         {'n': 'Door In Door Status', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Closed', 1: 'Open', 255: 'Not Applicable'}},
     ]},
     0x1026: {'name': 'ConvertibleDrawer Actual Temperature', 'data': [
-        {'n': 'ConvertibleDrawer Actual Temperature (fahrenheit x 100)', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'ConvertibleDrawer Actual Temperature (fahrenheit x 100)', 't': 'i16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x1028: {'name': 'Recess Light On when presence is sensed', 'data': [
         {'n': 'Recess light On based on presence sensing', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Disabled', 1: 'Enabled', 255: 'Not Available'}},
@@ -700,13 +701,13 @@ ERD_DEFS = {
         {'n': 'Max Cool Status Middle Compartment', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Off', 1: 'On', 255: 'Not Applicable'}},
     ]},
     0x103E: {'name': 'Desired Temperature Setpoint (Kelvin) Upper Compartment', 'data': [
-        {'n': 'Desired Temperature Setpoint Upper Compartment', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Desired Temperature Setpoint Upper Compartment', 't': 'u16', 'o': 0, 's': 2, 'sc': 32.0},
     ]},
     0x103F: {'name': 'Desired Temperature Setpoint (Kelvin) Lower Compartment', 'data': [
-        {'n': 'Desired Temperature Setpoint Lower Compartment', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Desired Temperature Setpoint Lower Compartment', 't': 'u16', 'o': 0, 's': 2, 'sc': 32.0},
     ]},
     0x1040: {'name': 'Desired Temperature Setpoint (Kelvin) Middle Compartment', 'data': [
-        {'n': 'Desired Temperature Setpoint Middle Compartment', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Desired Temperature Setpoint Middle Compartment', 't': 'u16', 'o': 0, 's': 2, 'sc': 32.0},
     ]},
     0x1041: {'name': 'Water Filter Reset Request', 'data': [
         {'n': 'Water Filter Reset Request', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'No Request', 1: 'Reset Requested', 255: 'Not Applicable'}},
@@ -721,13 +722,13 @@ ERD_DEFS = {
         {'n': 'Food Mode (Desired)', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
     ]},
     0x1045: {'name': 'Actual Temperature Setpoint (Kelvin) Upper Compartment', 'data': [
-        {'n': 'Actual Temperature Setpoint Upper Compartment', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Actual Temperature Setpoint Upper Compartment', 't': 'u16', 'o': 0, 's': 2, 'sc': 32.0},
     ]},
     0x1046: {'name': 'Actual Temperature Setpoint (Kelvin) Lower Compartment', 'data': [
-        {'n': 'Actual Temperature Setpoint Lower Compartment', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Actual Temperature Setpoint Lower Compartment', 't': 'u16', 'o': 0, 's': 2, 'sc': 32.0},
     ]},
     0x1047: {'name': 'Actual Temperature Setpoint (Kelvin) Middle Compartment', 'data': [
-        {'n': 'Actual Temperature Setpoint Middle Compartment', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Actual Temperature Setpoint Middle Compartment', 't': 'u16', 'o': 0, 's': 2, 'sc': 32.0},
     ]},
     0x1048: {'name': 'Desired Light Control Upper Compartment 1', 'data': [
         {'n': 'Desired Light Control Upper Compartment 1 (Percent)', 't': 'u8', 'o': 0, 's': 1},
@@ -756,46 +757,46 @@ ERD_DEFS = {
     0x1050: {'name': 'Food Mode Configuration Upper Compartment', 'data': [
         {'n': 'Compartment Food Mode Configuration[0].Food Mode', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
         {'n': 'Compartment Food Mode Configuration[0].padding', 't': 'u8', 'o': 1, 's': 1},
-        {'n': 'Compartment Food Mode Configuration[0].Upper Temperature Limit', 't': 'u16', 'o': 2, 's': 2},
-        {'n': 'Compartment Food Mode Configuration[0].Lower Temperature Limit', 't': 'u16', 'o': 4, 's': 2},
+        {'n': 'Compartment Food Mode Configuration[0].Upper Temperature Limit', 't': 'u16', 'o': 2, 's': 2, 'sc': 32.0},
+        {'n': 'Compartment Food Mode Configuration[0].Lower Temperature Limit', 't': 'u16', 'o': 4, 's': 2, 'sc': 32.0},
         {'n': 'Compartment Food Mode Configuration[1].Food Mode', 't': 'enum', 'o': 6, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
         {'n': 'Compartment Food Mode Configuration[1].padding', 't': 'u8', 'o': 7, 's': 1},
-        {'n': 'Compartment Food Mode Configuration[1].Upper Temperature Limit', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Compartment Food Mode Configuration[1].Lower Temperature Limit', 't': 'u16', 'o': 10, 's': 2},
+        {'n': 'Compartment Food Mode Configuration[1].Upper Temperature Limit', 't': 'u16', 'o': 8, 's': 2, 'sc': 32.0},
+        {'n': 'Compartment Food Mode Configuration[1].Lower Temperature Limit', 't': 'u16', 'o': 10, 's': 2, 'sc': 32.0},
         {'n': 'Compartment Food Mode Configuration[2].Food Mode', 't': 'enum', 'o': 12, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
         {'n': 'Compartment Food Mode Configuration[2].padding', 't': 'u8', 'o': 13, 's': 1},
-        {'n': 'Compartment Food Mode Configuration[2].Upper Temperature Limit', 't': 'u16', 'o': 14, 's': 2},
-        {'n': 'Compartment Food Mode Configuration[2].Lower Temperature Limit', 't': 'u16', 'o': 16, 's': 2},
+        {'n': 'Compartment Food Mode Configuration[2].Upper Temperature Limit', 't': 'u16', 'o': 14, 's': 2, 'sc': 32.0},
+        {'n': 'Compartment Food Mode Configuration[2].Lower Temperature Limit', 't': 'u16', 'o': 16, 's': 2, 'sc': 32.0},
         {'n': 'Compartment Food Mode Configuration[3].Food Mode', 't': 'enum', 'o': 18, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
         {'n': 'Compartment Food Mode Configuration[3].padding', 't': 'u8', 'o': 19, 's': 1},
-        {'n': 'Compartment Food Mode Configuration[3].Upper Temperature Limit', 't': 'u16', 'o': 20, 's': 2},
-        {'n': 'Compartment Food Mode Configuration[3].Lower Temperature Limit', 't': 'u16', 'o': 22, 's': 2},
+        {'n': 'Compartment Food Mode Configuration[3].Upper Temperature Limit', 't': 'u16', 'o': 20, 's': 2, 'sc': 32.0},
+        {'n': 'Compartment Food Mode Configuration[3].Lower Temperature Limit', 't': 'u16', 'o': 22, 's': 2, 'sc': 32.0},
         {'n': 'Compartment Food Mode Configuration[4].Food Mode', 't': 'enum', 'o': 24, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
         {'n': 'Compartment Food Mode Configuration[4].padding', 't': 'u8', 'o': 25, 's': 1},
-        {'n': 'Compartment Food Mode Configuration[4].Upper Temperature Limit', 't': 'u16', 'o': 26, 's': 2},
-        {'n': 'Compartment Food Mode Configuration[4].Lower Temperature Limit', 't': 'u16', 'o': 28, 's': 2},
+        {'n': 'Compartment Food Mode Configuration[4].Upper Temperature Limit', 't': 'u16', 'o': 26, 's': 2, 'sc': 32.0},
+        {'n': 'Compartment Food Mode Configuration[4].Lower Temperature Limit', 't': 'u16', 'o': 28, 's': 2, 'sc': 32.0},
     ]},
     0x1051: {'name': 'Food Mode Configuration Lower Compartment', 'data': [
         {'n': 'Compartment Food Mode Configuration[0].Food Mode', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
         {'n': 'Compartment Food Mode Configuration[0].padding', 't': 'u8', 'o': 1, 's': 1},
-        {'n': 'Compartment Food Mode Configuration[0].Upper Temperature Limit', 't': 'u16', 'o': 2, 's': 2},
-        {'n': 'Compartment Food Mode Configuration[0].Lower Temperature Limit', 't': 'u16', 'o': 4, 's': 2},
+        {'n': 'Compartment Food Mode Configuration[0].Upper Temperature Limit', 't': 'u16', 'o': 2, 's': 2, 'sc': 32.0},
+        {'n': 'Compartment Food Mode Configuration[0].Lower Temperature Limit', 't': 'u16', 'o': 4, 's': 2, 'sc': 32.0},
         {'n': 'Compartment Food Mode Configuration[1].Food Mode', 't': 'enum', 'o': 6, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
         {'n': 'Compartment Food Mode Configuration[1].padding', 't': 'u8', 'o': 7, 's': 1},
-        {'n': 'Compartment Food Mode Configuration[1].Upper Temperature Limit', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Compartment Food Mode Configuration[1].Lower Temperature Limit', 't': 'u16', 'o': 10, 's': 2},
+        {'n': 'Compartment Food Mode Configuration[1].Upper Temperature Limit', 't': 'u16', 'o': 8, 's': 2, 'sc': 32.0},
+        {'n': 'Compartment Food Mode Configuration[1].Lower Temperature Limit', 't': 'u16', 'o': 10, 's': 2, 'sc': 32.0},
         {'n': 'Compartment Food Mode Configuration[2].Food Mode', 't': 'enum', 'o': 12, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
         {'n': 'Compartment Food Mode Configuration[2].padding', 't': 'u8', 'o': 13, 's': 1},
-        {'n': 'Compartment Food Mode Configuration[2].Upper Temperature Limit', 't': 'u16', 'o': 14, 's': 2},
-        {'n': 'Compartment Food Mode Configuration[2].Lower Temperature Limit', 't': 'u16', 'o': 16, 's': 2},
+        {'n': 'Compartment Food Mode Configuration[2].Upper Temperature Limit', 't': 'u16', 'o': 14, 's': 2, 'sc': 32.0},
+        {'n': 'Compartment Food Mode Configuration[2].Lower Temperature Limit', 't': 'u16', 'o': 16, 's': 2, 'sc': 32.0},
         {'n': 'Compartment Food Mode Configuration[3].Food Mode', 't': 'enum', 'o': 18, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
         {'n': 'Compartment Food Mode Configuration[3].padding', 't': 'u8', 'o': 19, 's': 1},
-        {'n': 'Compartment Food Mode Configuration[3].Upper Temperature Limit', 't': 'u16', 'o': 20, 's': 2},
-        {'n': 'Compartment Food Mode Configuration[3].Lower Temperature Limit', 't': 'u16', 'o': 22, 's': 2},
+        {'n': 'Compartment Food Mode Configuration[3].Upper Temperature Limit', 't': 'u16', 'o': 20, 's': 2, 'sc': 32.0},
+        {'n': 'Compartment Food Mode Configuration[3].Lower Temperature Limit', 't': 'u16', 'o': 22, 's': 2, 'sc': 32.0},
         {'n': 'Compartment Food Mode Configuration[4].Food Mode', 't': 'enum', 'o': 24, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
         {'n': 'Compartment Food Mode Configuration[4].padding', 't': 'u8', 'o': 25, 's': 1},
-        {'n': 'Compartment Food Mode Configuration[4].Upper Temperature Limit', 't': 'u16', 'o': 26, 's': 2},
-        {'n': 'Compartment Food Mode Configuration[4].Lower Temperature Limit', 't': 'u16', 'o': 28, 's': 2},
+        {'n': 'Compartment Food Mode Configuration[4].Upper Temperature Limit', 't': 'u16', 'o': 26, 's': 2, 'sc': 32.0},
+        {'n': 'Compartment Food Mode Configuration[4].Lower Temperature Limit', 't': 'u16', 'o': 28, 's': 2, 'sc': 32.0},
     ]},
     0x1052: {'name': 'Food Mode Configuration Middle Compartment', 'data': [
         {'n': 'Compartment Food Mode Configuration[0].Food Mode', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Fridge', 1: 'Pantry', 2: 'Chill', 3: 'Freezer', 4: 'Soft Freeze', 5: 'Deep Freeze', 6: 'Cellar Wine', 7: 'Red Wine', 8: 'White Wine', 9: 'Sparkling Wine', 10: 'Beverage', 255: 'Not Applicable'}},
@@ -914,13 +915,13 @@ ERD_DEFS = {
         {'n': 'Reserved 8', 't': 'bool', 'o': 0, 's': 8, 'b': (0, 8)},
     ]},
     0x105C: {'name': 'Fresh Food Actual Temperature', 'data': [
-        {'n': 'Fresh Food Display Temperature (Fahrenheit x 100)', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Fresh Food Display Temperature (Fahrenheit x 100)', 't': 'i16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x105D: {'name': 'Freezer Actual Temperature', 'data': [
-        {'n': 'Freezer Display Temperature (Fahrenheit x 100)', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Freezer Display Temperature (Fahrenheit x 100)', 't': 'i16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x1060: {'name': 'Hydration Station Total Consumption', 'data': [
-        {'n': 'Cumulative dispensed (ounces X 100)', 't': 'u32', 'o': 0, 's': 4},
+        {'n': 'Cumulative dispensed (ounces X 100)', 't': 'u32', 'o': 0, 's': 4, 'sc': 100.0},
     ]},
     0x1061: {'name': 'Light Mode Control Actual Upper Compartment', 'data': [
         {'n': 'Light Mode Control', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Light Mode Off', 1: 'Light Mode Low', 2: 'Light Mode Med', 3: 'Light Mode High', 4: 'Light Mode Feature', 255: 'Not Applicable'}},
@@ -977,7 +978,7 @@ ERD_DEFS = {
         {'n': 'On', 't': 'bool', 'o': 0, 's': 1},
     ]},
     0x1078: {'name': 'Ambient Thermistor Temperature (Kelvin)', 'data': [
-        {'n': 'Ambient Filtered Thermistor Temperature (Kelvin x 32)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Ambient Filtered Thermistor Temperature (Kelvin x 32)', 't': 'u16', 'o': 0, 's': 2, 'sc': 32.0},
     ]},
     0x1100: {'name': 'Last Service Code', 'data': [
         {'n': 'Fault Code', 't': 'u16', 'o': 0, 's': 2},
@@ -1197,7 +1198,7 @@ ERD_DEFS = {
         {'n': 'Water Valve Position/State', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Bypass', 1: 'Closed', 2: 'Open', 3: 'Transition'}},
     ]},
     0x1160: {'name': 'POE Water Flow Rate', 'data': [
-        {'n': 'Water Valve Flow Rate GallonsX100/Minute', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Water Valve Flow Rate GallonsX100/Minute', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x1161: {'name': 'Water Usage', 'data': [
         {'n': 'Water Usage Gallons', 't': 'u32', 'o': 0, 's': 4},
@@ -1408,10 +1409,10 @@ ERD_DEFS = {
         {'n': 'On', 't': 'bool', 'o': 0, 's': 1},
     ]},
     0x121C: {'name': 'Current Flowmeter Ounces Dispensed', 'data': [
-        {'n': 'Current Ounces Dispensed (Ounces x 100)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Current Ounces Dispensed (Ounces x 100)', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x121D: {'name': 'Last Flowmeter Ounces Dispensed', 'data': [
-        {'n': 'Last Total Ounces Dispensed (Ounces x 100)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Last Total Ounces Dispensed (Ounces x 100)', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x121E: {'name': 'Dimmable Lighting 0 Percent Level Request', 'data': [
         {'n': 'Dimmable Light 0 Percent Level Requested (0 - 100)', 't': 'u8', 'o': 0, 's': 1},
@@ -1577,7 +1578,7 @@ ERD_DEFS = {
         {'n': 'Recess Light SBC Requested Brightness Status (0 - 100)', 't': 'u8', 'o': 0, 's': 1},
     ]},
     0x1273: {'name': 'Ambient Humidity Percent', 'data': [
-        {'n': 'Ambient Humidity Percent (percent x 100)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Ambient Humidity Percent (percent x 100)', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x1279: {'name': 'Fresh Food Door 2 Opening Counts', 'data': [
         {'n': 'Total Fresh Food Door 2 Opening Counts', 't': 'u32', 'o': 0, 's': 4},
@@ -1706,15 +1707,15 @@ ERD_DEFS = {
     ]},
     0x130E: {'name': 'Mixing Spraying Data Request', 'data': [
         {'n': 'Top Spray Period In Minutes', 't': 'u8', 'o': 0, 's': 1},
-        {'n': 'Top Spray Time In SecondsX10', 't': 'u8', 'o': 1, 's': 1},
+        {'n': 'Top Spray Time In SecondsX10', 't': 'u8', 'o': 1, 's': 1, 'sc': 10.0},
         {'n': 'Bottom Spray Period In Minutes', 't': 'u8', 'o': 2, 's': 1},
-        {'n': 'Bottom Spray Time In SecondsX10', 't': 'u8', 'o': 3, 's': 1},
-        {'n': 'Nutrient MilliliterX10[0]', 't': 'u8', 'o': 4, 's': 1},
-        {'n': 'Nutrient MilliliterX10[1]', 't': 'u8', 'o': 5, 's': 1},
-        {'n': 'Nutrient MilliliterX10[2]', 't': 'u8', 'o': 6, 's': 1},
-        {'n': 'Nutrient MilliliterX10[3]', 't': 'u8', 'o': 7, 's': 1},
-        {'n': 'Nutrient MilliliterX10[4]', 't': 'u8', 'o': 8, 's': 1},
-        {'n': 'Nutrient MilliliterX10[5]', 't': 'u8', 'o': 9, 's': 1},
+        {'n': 'Bottom Spray Time In SecondsX10', 't': 'u8', 'o': 3, 's': 1, 'sc': 10.0},
+        {'n': 'Nutrient MilliliterX10[0]', 't': 'u8', 'o': 4, 's': 1, 'sc': 10.0},
+        {'n': 'Nutrient MilliliterX10[1]', 't': 'u8', 'o': 5, 's': 1, 'sc': 10.0},
+        {'n': 'Nutrient MilliliterX10[2]', 't': 'u8', 'o': 6, 's': 1, 'sc': 10.0},
+        {'n': 'Nutrient MilliliterX10[3]', 't': 'u8', 'o': 7, 's': 1, 'sc': 10.0},
+        {'n': 'Nutrient MilliliterX10[4]', 't': 'u8', 'o': 8, 's': 1, 'sc': 10.0},
+        {'n': 'Nutrient MilliliterX10[5]', 't': 'u8', 'o': 9, 's': 1, 'sc': 10.0},
     ]},
     0x130F: {'name': 'Growing Data Integrity Request', 'data': [
         {'n': 'Data Major', 't': 'u8', 'o': 0, 's': 1},
@@ -3206,7 +3207,7 @@ ERD_DEFS = {
         {'n': 'Valve 8 State', 't': 'u8', 'o': 0, 's': 1, 'b': (7, 1)},
     ]},
     0x2031: {'name': 'Max Water Level', 'data': [
-        {'n': 'Max Water Level Inches of water x 1000 (inches)', 't': 'u32', 'o': 0, 's': 4},
+        {'n': 'Max Water Level Inches of water x 1000 (inches)', 't': 'u32', 'o': 0, 's': 4, 'sc': 1000.0},
     ]},
     0x2033: {'name': 'Smart Dispense Usage Profile Record Small', 'data': [
         {'n': 'Small Smart Dispense Count', 't': 'u16', 'o': 0, 's': 2},
@@ -3240,7 +3241,7 @@ ERD_DEFS = {
         {'n': 'Signal', 't': 'u8', 'o': 1, 's': 1},
     ]},
     0x203E: {'name': 'Bulk Tank Size', 'data': [
-        {'n': 'Smart Dispense Bulk Tank Size x 10 (ounces)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Smart Dispense Bulk Tank Size x 10 (ounces)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x2040: {'name': 'Remote Stop Cycle Request', 'data': [
         {'n': 'Remote Cycle Stop Request', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Stop command', 255: 'Request Processed'}},
@@ -3249,10 +3250,10 @@ ERD_DEFS = {
         {'n': 'Remote Extended Tumble Start Command', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Start Extended Tumble command', 255: 'Request Processed'}},
     ]},
     0x2042: {'name': 'Calibrated Pressure', 'data': [
-        {'n': 'Calibrated Pressure (inches of water x 1000)', 't': 'u32', 'o': 0, 's': 4},
+        {'n': 'Calibrated Pressure (inches of water x 1000)', 't': 'u32', 'o': 0, 's': 4, 'sc': 1000.0},
     ]},
     0x2043: {'name': 'Water Temperature Thermistor', 'data': [
-        {'n': 'Water Temperature (DegreesFx10)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Water Temperature (DegreesFx10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x2044: {'name': 'EcoDry Option Request', 'data': [
         {'n': 'Option Status', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'EcoDry disabled', 1: 'EcoDry enabled', 255: 'Request processed'}},
@@ -4824,7 +4825,7 @@ ERD_DEFS = {
         {'n': 'Dryer MyCycle Storage External Data.Remote Dryer MyCycle Options.Reserved[18]', 't': 'u8', 'o': 31, 's': 1},
     ]},
     0x20EF: {'name': 'Scent Liquid Cumulative Usage', 'data': [
-        {'n': 'Scent Liquid Cumulative x 100 (ounces)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Scent Liquid Cumulative x 100 (ounces)', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x20F0: {'name': 'Scent Tank Size', 'data': [
         {'n': 'Scent Tank Size in ounces', 't': 'u8', 'o': 0, 's': 1},
@@ -5639,7 +5640,7 @@ ERD_DEFS = {
         {'n': 'More Dry Option', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Disabled', 1: 'Enabled'}},
     ]},
     0x213C: {'name': 'Softener Bulk Tank Size', 'data': [
-        {'n': 'Softener Smart Dispense Bulk Tank Size x 10 (ounces)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Softener Smart Dispense Bulk Tank Size x 10 (ounces)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x213D: {'name': 'Bulk Softener Tank Level', 'data': [
         {'n': 'Smart Dispense Bulk Softener Tank Level', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Unknown', 1: 'Low', 2: 'Filled', 3: 'Sensor Not Connected', 4: 'Sensor Error'}},
@@ -6911,14 +6912,14 @@ ERD_DEFS = {
         {'n': 'Cycle n Number Of Settings (Odd numbers only)[15]', 't': 'u8', 'o': 111, 's': 1},
     ]},
     0x223F: {'name': 'Commercial Remote Wash Water Level Request', 'data': [
-        {'n': 'Wash Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Wash Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x2240: {'name': 'Commercial Remote Wash Water Level Status', 'data': [
-        {'n': 'Wash Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Wash Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x2241: {'name': 'Commercial Remote Wash Water Level Limits', 'data': [
-        {'n': 'Minimum Wash Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'Maximum Wash Water Level (Liters x 10)', 't': 'u16', 'o': 2, 's': 2},
+        {'n': 'Minimum Wash Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Maximum Wash Water Level (Liters x 10)', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x2242: {'name': 'Commercial Remote Wash Time In Seconds Request', 'data': [
         {'n': 'Wash Time In Seconds', 't': 'u16', 'o': 0, 's': 2},
@@ -6931,14 +6932,14 @@ ERD_DEFS = {
         {'n': 'Maximum Wash Time In Seconds', 't': 'u16', 'o': 2, 's': 2},
     ]},
     0x2245: {'name': 'Commercial Remote Rinse Water Level Request', 'data': [
-        {'n': 'Rinse Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Rinse Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x2246: {'name': 'Commercial Remote Rinse Water Level Status', 'data': [
-        {'n': 'Rinse Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Rinse Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x2247: {'name': 'Commercial Remote Rinse Water Level Limits', 'data': [
-        {'n': 'Minimum Rinse Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'Maximum Rinse Water Level (Liters x 10)', 't': 'u16', 'o': 2, 's': 2},
+        {'n': 'Minimum Rinse Water Level (Liters x 10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Maximum Rinse Water Level (Liters x 10)', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x2248: {'name': 'Commercial Remote Extra Rinse Option Deselected By Default Request', 'data': [
         {'n': 'Extra Rinse Option Deselected', 't': 'bool', 'o': 0, 's': 1},
@@ -7069,50 +7070,50 @@ ERD_DEFS = {
         {'n': 'Option n Maximum Increment Time in Minutes[9]', 't': 'u8', 'o': 39, 's': 1},
     ]},
     0x224F: {'name': 'Commercial Remote Dry Temperature Request', 'data': [
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2, 'sc': 10.0},
     ]},
     0x2250: {'name': 'Commercial Remote Dry Temperature Status', 'data': [
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2},
-        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Drying Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2, 'sc': 10.0},
     ]},
     0x2251: {'name': 'Commercial Remote Dry Temperature Limits', 'data': [
-        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2},
-        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2},
-        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2},
-        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2},
-        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2},
-        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2},
-        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2},
-        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2},
-        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 20, 's': 2},
-        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 22, 's': 2},
-        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 24, 's': 2},
-        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 26, 's': 2},
-        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 28, 's': 2},
-        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 30, 's': 2},
-        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 32, 's': 2},
-        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 34, 's': 2},
-        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 36, 's': 2},
-        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 38, 's': 2},
+        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Drying Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 20, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 22, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 24, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 26, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 28, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 30, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 32, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 34, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 36, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Drying Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 38, 's': 2, 'sc': 10.0},
     ]},
     0x2252: {'name': 'Commercial Remote Cooldown Times Request', 'data': [
         {'n': 'Option n Cooldown Time in Minutes[0]', 't': 'u8', 'o': 0, 's': 1},
@@ -7161,50 +7162,50 @@ ERD_DEFS = {
         {'n': 'Option n Maximum Cooldown Time in Minutes[9]', 't': 'u8', 'o': 19, 's': 1},
     ]},
     0x2255: {'name': 'Commercial Remote Cooldown Temperature Request', 'data': [
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2, 'sc': 10.0},
     ]},
     0x2256: {'name': 'Commercial Remote Cooldown Temperature Status', 'data': [
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2},
-        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Cooldown Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2, 'sc': 10.0},
     ]},
     0x2257: {'name': 'Commercial Remote Cooldown Temperature Limits', 'data': [
-        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2},
-        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2},
-        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2},
-        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2},
-        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2},
-        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2},
-        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2},
-        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2},
-        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 20, 's': 2},
-        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 22, 's': 2},
-        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 24, 's': 2},
-        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 26, 's': 2},
-        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 28, 's': 2},
-        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 30, 's': 2},
-        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 32, 's': 2},
-        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 34, 's': 2},
-        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 36, 's': 2},
-        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 38, 's': 2},
+        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 4, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 6, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 8, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 10, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 12, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 14, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 16, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Minimum Cooldown Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 18, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[0]', 't': 'u16', 'o': 20, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[1]', 't': 'u16', 'o': 22, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[2]', 't': 'u16', 'o': 24, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[3]', 't': 'u16', 'o': 26, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[4]', 't': 'u16', 'o': 28, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[5]', 't': 'u16', 'o': 30, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[6]', 't': 'u16', 'o': 32, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[7]', 't': 'u16', 'o': 34, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[8]', 't': 'u16', 'o': 36, 's': 2, 'sc': 10.0},
+        {'n': 'Option n Maximum Cooldown Temperature (Fahrenheit x 10)[9]', 't': 'u16', 'o': 38, 's': 2, 'sc': 10.0},
     ]},
     0x2258: {'name': 'Remote Payment Method Request', 'data': [
         {'n': 'Payment Method', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'MultiPay', 1: 'Coin Pay Only', 2: 'App Pay Only'}},
@@ -7627,7 +7628,7 @@ ERD_DEFS = {
         {'n': 'Rinse Aid Level', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Not Empty', 1: 'Empty'}},
     ]},
     0x3039: {'name': 'Water Volume', 'data': [
-        {'n': 'Water Volume (1/100 Gallons)', 't': 'u8', 'o': 0, 's': 1},
+        {'n': 'Water Volume (1/100 Gallons)', 't': 'u8', 'o': 0, 's': 1, 'sc': 100.0},
     ]},
     0x303A: {'name': 'Diverter Position', 'data': [
         {'n': 'Diverter Position', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Lower Primary', 1: 'Mid/Upper', 2: 'Lower Reversing', 3: 'Silverware Blaster', 4: 'Unknown/Transitioning'}},
@@ -8718,13 +8719,13 @@ ERD_DEFS = {
         {'n': 'Mode', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Hybrid', 1: 'Standard electric', 2: 'E-heat', 3: 'HiDemand', 4: 'Vacation'}},
     ]},
     0x4024: {'name': 'User Setpoint Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x4025: {'name': 'Vacation Setpoint Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x4026: {'name': 'Actual Setpoint Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x4028: {'name': 'Timed Mode Hours Remaining', 'data': [
         {'n': 'Hours Remaining', 't': 'u16', 'o': 0, 's': 2},
@@ -8753,12 +8754,12 @@ ERD_DEFS = {
         {'n': 'Tank Size in Gallons', 't': 'u8', 'o': 0, 's': 1},
     ]},
     0x4047: {'name': 'Min/max allowed setpoint', 'data': [
-        {'n': 'Minimum setpoint', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'Maximum setpoint', 't': 'u16', 'o': 2, 's': 2},
+        {'n': 'Minimum setpoint', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Maximum setpoint', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x4048: {'name': 'Min/max allowed vacation setpoint', 'data': [
-        {'n': 'Minimum setpoint', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'Maximum setpoint', 't': 'u16', 'o': 2, 's': 2},
+        {'n': 'Minimum setpoint', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Maximum setpoint', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x4049: {'name': 'Max allowed vacation hours', 'data': [
         {'n': 'Maximum hours', 't': 'u16', 'o': 0, 's': 2},
@@ -8862,25 +8863,25 @@ ERD_DEFS = {
         {'n': 'reserved', 't': 'bool', 'o': 0, 's': 8, 'b': (0, 8)},
     ]},
     0x405F: {'name': 'T1 Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x4060: {'name': 'T2 Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x4061: {'name': 'T3a Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x4062: {'name': 'T3b Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x4063: {'name': 'T4 Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x4064: {'name': 'T5 Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x4065: {'name': 'Measured current', 'data': [
-        {'n': 'Current', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Current', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x4066: {'name': 'Measured voltage', 'data': [
         {'n': 'Voltage', 't': 'u16', 'o': 0, 's': 2},
@@ -8898,7 +8899,7 @@ ERD_DEFS = {
         {'n': 'State', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Not flowing', 1: 'Small flow', 2: 'Medium flow', 4: 'Large flow'}},
     ]},
     0x406E: {'name': 'T6 Temperature', 'data': [
-        {'n': 'Temperature', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x4081: {'name': 'Anode alarm active', 'data': [
         {'n': 'Mode', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Alarm not active', 1: 'Alarm active'}},
@@ -8910,19 +8911,19 @@ ERD_DEFS = {
         {'n': 'Mode', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Alarm not active', 1: 'Alarm active'}},
     ]},
     0x40B8: {'name': 'Groundwater Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x40B9: {'name': 'T7 Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x40BA: {'name': 'MC CPU Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x40BB: {'name': 'MC Circuit Board Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x40BC: {'name': 'MC Power Connector Temperature', 'data': [
-        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x40C0: {'name': 'Number of resets', 'data': [
         {'n': 'NumberOfResets', 't': 'u16', 'o': 0, 's': 2},
@@ -11469,7 +11470,7 @@ ERD_DEFS = {
         {'n': 'Closed-Loop Cooking Target Temperature (Fahrenheit)', 't': 'u16', 'o': 0, 's': 2},
     ]},
     0x5673: {'name': 'Closed-Loop Cooking Current Temperature', 'data': [
-        {'n': 'Closed-Loop Cooking Temperature (Fahrenheit x 100)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Closed-Loop Cooking Temperature (Fahrenheit x 100)', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x5674: {'name': 'Target Closed-Loop Cooking Time', 'data': [
         {'n': 'Target Closed-Loop Cooking Cook Time (minutes)', 't': 'u16', 'o': 0, 's': 2},
@@ -11675,16 +11676,16 @@ ERD_DEFS = {
         {'n': 'Pan Type', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Generic', 1: 'Stainless', 2: 'Cast Iron', 255: 'Not Set'}},
     ]},
     0x5780: {'name': 'Front Left Closed Loop Temperature', 'data': [
-        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x5781: {'name': 'Rear Left Closed Loop Temperature', 'data': [
-        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x5782: {'name': 'Front Center Left Closed Loop Temperature', 'data': [
-        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x5783: {'name': 'Rear Center Left Closed Loop Temperature', 'data': [
-        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x5786: {'name': 'Right-Center Front Closed-Loop Cooking Status', 'data': [
         {'n': 'Primary Device Family', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Built-In Sensor', 1: 'Paragon Sensor', 2: 'Hestan Cue', 3: 'Combustion', 255: 'Invalid'}},
@@ -11735,13 +11736,13 @@ ERD_DEFS = {
         {'n': 'Derivative Term qBits', 't': 'u8', 'o': 19, 's': 1},
     ]},
     0x578A: {'name': 'Front Right Closed Loop Temperature', 'data': [
-        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x578B: {'name': 'Rear Right Closed Loop Temperature', 'data': [
-        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x578C: {'name': 'Bridge/Sync Closed Loop Temperature', 'data': [
-        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'CLC Temperature x 100', 't': 'u16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x5790: {'name': 'Estimated Minutes Remaining in Cavity 1', 'data': [
         {'n': 'Estimated Minutes Remaining', 't': 'u16', 'o': 0, 's': 2},
@@ -13715,7 +13716,7 @@ ERD_DEFS = {
         {'n': 'Seconds (seconds)', 't': 'u8', 'o': 1, 's': 1},
     ]},
     0x5C16: {'name': 'Microwave Defrost by Weight - Current Setting', 'data': [
-        {'n': 'Defrost by Weight current Setting (pounds) (pounds (x10))', 't': 'u8', 'o': 0, 's': 1},
+        {'n': 'Defrost by Weight current Setting (pounds) (pounds (x10))', 't': 'u8', 'o': 0, 's': 1, 'sc': 10.0},
     ]},
     0x5C17: {'name': 'Microwave Defrost by Time Mode - Current Setting', 'data': [
         {'n': 'Power Level', 't': 'u8', 'o': 0, 's': 1},
@@ -13785,7 +13786,7 @@ ERD_DEFS = {
         {'n': 'Sequence Number', 't': 'u8', 'o': 3, 's': 1},
     ]},
     0x5C20: {'name': 'Microwave Defrost by Weight - Maximum Allowed Setting', 'data': [
-        {'n': 'Defrost by Weight Maximum Setting (pounds) (pounds (x10))', 't': 'u8', 'o': 0, 's': 1},
+        {'n': 'Defrost by Weight Maximum Setting (pounds) (pounds (x10))', 't': 'u8', 'o': 0, 's': 1, 'sc': 10.0},
     ]},
     0x5C21: {'name': 'Microwave Warm Mode - Available Settings', 'data': [
         {'n': 'Sensed', 't': 'u8', 'o': 0, 's': 8, 'b': (56, 1)},
@@ -13882,19 +13883,19 @@ ERD_DEFS = {
         {'n': 'Amount (oz or count)', 't': 'u8', 'o': 1, 's': 1},
     ]},
     0x5C29: {'name': 'Microwave Auto Roast - Available Settings', 'data': [
-        {'n': 'Beef', 't': 'u8', 'o': 0, 's': 32, 'b': (248, 1)},
-        {'n': 'Whole Chicken', 't': 'u8', 'o': 0, 's': 32, 'b': (249, 1)},
-        {'n': 'Turkey Breasts', 't': 'u8', 'o': 0, 's': 32, 'b': (250, 1)},
-        {'n': 'Pork', 't': 'u8', 'o': 0, 's': 32, 'b': (251, 1)},
+        {'n': 'Beef', 't': 'u8', 'o': 0, 's': 32, 'b': (248, 1), 'sc': 10.0},
+        {'n': 'Whole Chicken', 't': 'u8', 'o': 0, 's': 32, 'b': (249, 1), 'sc': 10.0},
+        {'n': 'Turkey Breasts', 't': 'u8', 'o': 0, 's': 32, 'b': (250, 1), 'sc': 10.0},
+        {'n': 'Pork', 't': 'u8', 'o': 0, 's': 32, 'b': (251, 1), 'sc': 10.0},
         {'n': 'Reserved 1', 't': 'u8', 'o': 0, 's': 32, 'b': (252, 4)},
-        {'n': 'Beef (min lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (240, 8)},
-        {'n': 'Beef (max lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (232, 8)},
-        {'n': 'Whole Chicken (min lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (224, 8)},
-        {'n': 'Whole Chicken (max lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (216, 8)},
-        {'n': 'Turkey Breast (min lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (208, 8)},
-        {'n': 'Turkey Breast (max lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (200, 8)},
-        {'n': 'Pork (min lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (192, 8)},
-        {'n': 'Pork (max lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (184, 8)},
+        {'n': 'Beef (min lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (240, 8), 'sc': 10.0},
+        {'n': 'Beef (max lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (232, 8), 'sc': 10.0},
+        {'n': 'Whole Chicken (min lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (224, 8), 'sc': 10.0},
+        {'n': 'Whole Chicken (max lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (216, 8), 'sc': 10.0},
+        {'n': 'Turkey Breast (min lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (208, 8), 'sc': 10.0},
+        {'n': 'Turkey Breast (max lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (200, 8), 'sc': 10.0},
+        {'n': 'Pork (min lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (192, 8), 'sc': 10.0},
+        {'n': 'Pork (max lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (184, 8), 'sc': 10.0},
         {'n': 'Reserved', 't': 'u8', 'o': 0, 's': 32, 'b': (176, 8)},
         {'n': 'Reserved', 't': 'u8', 'o': 0, 's': 32, 'b': (168, 8)},
         {'n': 'Reserved', 't': 'u8', 'o': 0, 's': 32, 'b': (160, 8)},
@@ -13921,7 +13922,7 @@ ERD_DEFS = {
     ]},
     0x5C2A: {'name': 'Microwave Auto Roast Mode - Current Setting', 'data': [
         {'n': 'Current Mode', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Sensed', 1: 'Beef', 2: 'Whole Chicken', 3: 'Turkey Breast', 4: 'Pork', 255: 'not set'}},
-        {'n': 'Lbs of selected item x10', 't': 'u8', 'o': 1, 's': 1},
+        {'n': 'Lbs of selected item x10', 't': 'u8', 'o': 1, 's': 1, 'sc': 10.0},
     ]},
     0x5C2B: {'name': 'Microwave Oven Cook Timer', 'data': [
         {'n': 'Hours (seconds)', 't': 'u8', 'o': 0, 's': 1},
@@ -13937,12 +13938,12 @@ ERD_DEFS = {
         {'n': 'Turkey', 't': 'u8', 'o': 0, 's': 32, 'b': (253, 1)},
         {'n': 'Reserved 1', 't': 'u8', 'o': 0, 's': 32, 'b': (254, 2)},
         {'n': 'Reserved 2', 't': 'u8', 'o': 0, 's': 32, 'b': (240, 8)},
-        {'n': 'Ground Beef Min Weight (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (232, 8)},
-        {'n': 'Ground Beef Max (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (224, 8)},
-        {'n': 'Fish Min Weight (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (216, 8)},
-        {'n': 'Fish Max Weight (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (208, 8)},
-        {'n': 'Chicken Min Weight (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (200, 8)},
-        {'n': 'Chicken Max Weight (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (192, 8)},
+        {'n': 'Ground Beef Min Weight (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (232, 8), 'sc': 10.0},
+        {'n': 'Ground Beef Max (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (224, 8), 'sc': 10.0},
+        {'n': 'Fish Min Weight (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (216, 8), 'sc': 10.0},
+        {'n': 'Fish Max Weight (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (208, 8), 'sc': 10.0},
+        {'n': 'Chicken Min Weight (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (200, 8), 'sc': 10.0},
+        {'n': 'Chicken Max Weight (lbs x 10)', 't': 'u8', 'o': 0, 's': 32, 'b': (192, 8), 'sc': 10.0},
         {'n': 'Reserved', 't': 'u8', 'o': 0, 's': 32, 'b': (184, 8)},
         {'n': 'Reserved', 't': 'u8', 'o': 0, 's': 32, 'b': (176, 8)},
         {'n': 'Reserved', 't': 'u8', 'o': 0, 's': 32, 'b': (168, 8)},
@@ -13988,7 +13989,7 @@ ERD_DEFS = {
     ]},
     0x5C2E: {'name': 'Microwave Protein Mode - Current Setting', 'data': [
         {'n': 'Protein Type current Setting', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Sensed', 1: 'Ground Beef', 2: 'Fish', 3: 'Chicken', 4: 'Pork', 5: 'Turkey', 255: 'not set'}},
-        {'n': 'Selected Protein Weight (lbs x 10)', 't': 'u8', 'o': 1, 's': 1},
+        {'n': 'Selected Protein Weight (lbs x 10)', 't': 'u8', 'o': 1, 's': 1, 'sc': 10.0},
     ]},
     0x5C2F: {'name': 'Microwave Broil With Time Mode - Available Settings', 'data': [
         {'n': 'Sensed', 't': 'u8', 'o': 0, 's': 1, 'b': (0, 1)},
@@ -15241,7 +15242,7 @@ ERD_DEFS = {
         {'n': 'Firmware Version Major', 't': 'u8', 'o': 6, 's': 1},
         {'n': 'Firmware Version Minor', 't': 'u8', 'o': 7, 's': 1},
         {'n': 'Product Id', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Battery Voltage X 100', 't': 'u8', 'o': 10, 's': 1},
+        {'n': 'Battery Voltage X 100', 't': 'u8', 'o': 10, 's': 1, 'sc': 100.0},
         {'n': 'Sensor Temperature', 't': 'u16', 'o': 11, 's': 2},
         {'n': 'Sensor Cjt', 't': 'i8', 'o': 13, 's': 1},
         {'n': 'Sensor Status', 't': 'u8', 'o': 14, 's': 1},
@@ -15258,7 +15259,7 @@ ERD_DEFS = {
         {'n': 'Firmware Version Major', 't': 'u8', 'o': 6, 's': 1},
         {'n': 'Firmware Version Minor', 't': 'u8', 'o': 7, 's': 1},
         {'n': 'Product Id', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Battery Voltage X 100', 't': 'u8', 'o': 10, 's': 1},
+        {'n': 'Battery Voltage X 100', 't': 'u8', 'o': 10, 's': 1, 'sc': 100.0},
         {'n': 'Sensor Temperature', 't': 'u16', 'o': 11, 's': 2},
         {'n': 'Sensor Cjt', 't': 'i8', 'o': 13, 's': 1},
         {'n': 'Sensor Status', 't': 'u8', 'o': 14, 's': 1},
@@ -15275,7 +15276,7 @@ ERD_DEFS = {
         {'n': 'Firmware Version Major', 't': 'u8', 'o': 6, 's': 1},
         {'n': 'Firmware Version Minor', 't': 'u8', 'o': 7, 's': 1},
         {'n': 'Product Id', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Battery Voltage X 100', 't': 'u8', 'o': 10, 's': 1},
+        {'n': 'Battery Voltage X 100', 't': 'u8', 'o': 10, 's': 1, 'sc': 100.0},
         {'n': 'Sensor Temperature', 't': 'u16', 'o': 11, 's': 2},
         {'n': 'Sensor Cjt', 't': 'i8', 'o': 13, 's': 1},
         {'n': 'Sensor Status', 't': 'u8', 'o': 14, 's': 1},
@@ -15292,7 +15293,7 @@ ERD_DEFS = {
         {'n': 'Firmware Version Major', 't': 'u8', 'o': 6, 's': 1},
         {'n': 'Firmware Version Minor', 't': 'u8', 'o': 7, 's': 1},
         {'n': 'Product Id', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Battery Voltage X 100', 't': 'u8', 'o': 10, 's': 1},
+        {'n': 'Battery Voltage X 100', 't': 'u8', 'o': 10, 's': 1, 'sc': 100.0},
         {'n': 'Sensor Temperature', 't': 'u16', 'o': 11, 's': 2},
         {'n': 'Sensor Cjt', 't': 'i8', 'o': 13, 's': 1},
         {'n': 'Sensor Status', 't': 'u8', 'o': 14, 's': 1},
@@ -15309,7 +15310,7 @@ ERD_DEFS = {
         {'n': 'Firmware Version Major', 't': 'u8', 'o': 6, 's': 1},
         {'n': 'Firmware Version Minor', 't': 'u8', 'o': 7, 's': 1},
         {'n': 'Product Id', 't': 'u16', 'o': 8, 's': 2},
-        {'n': 'Battery Voltage X 100', 't': 'u8', 'o': 10, 's': 1},
+        {'n': 'Battery Voltage X 100', 't': 'u8', 'o': 10, 's': 1, 'sc': 100.0},
         {'n': 'Sensor Temperature', 't': 'u16', 'o': 11, 's': 2},
         {'n': 'Sensor Cjt', 't': 'i8', 'o': 13, 's': 1},
         {'n': 'Sensor Status', 't': 'u8', 'o': 14, 's': 1},
@@ -15575,40 +15576,40 @@ ERD_DEFS = {
         {'n': 'Energy Conservation', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'None', 1: 'Simple', 2: 'Standard', 3: 'Advanced'}},
     ]},
     0x7100: {'name': 'Inside ambient temperature', 'data': [
-        {'n': 'Inside ambient temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Inside ambient temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7101: {'name': 'Inside coil temperature', 'data': [
-        {'n': 'Inside coil temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Inside coil temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7102: {'name': 'Outside ambient temperature', 'data': [
-        {'n': 'Outside ambient temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Outside ambient temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7103: {'name': 'Outside coil temperature', 'data': [
-        {'n': 'Outside coil temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Outside coil temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7104: {'name': 'Processed Inside ambient temperature', 'data': [
-        {'n': 'Inside ambient temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Inside ambient temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7106: {'name': 'Indoor Outlet temperature', 'data': [
-        {'n': 'Indoor Outlet temperature °Fx10', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Indoor Outlet temperature °Fx10', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7107: {'name': 'Processed Outside Ambient Temperature', 'data': [
-        {'n': 'Outside ambient temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Outside ambient temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7108: {'name': 'Indoor Coil Vapor Temperature', 'data': [
-        {'n': 'Indoor Coil Vapor temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Indoor Coil Vapor temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x710A: {'name': 'Outdoor Coil Vapor Temperature', 'data': [
-        {'n': 'Outdoor coil vapor temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Outdoor coil vapor temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x710B: {'name': 'Humidity Percentage', 'data': [
         {'n': 'Humidity', 't': 'u8', 'o': 0, 's': 1},
     ]},
     0x710C: {'name': 'Suction Temperature', 'data': [
-        {'n': 'Suction temperature', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Suction temperature', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x710D: {'name': 'Outdoor Coil Liquid temperature', 'data': [
-        {'n': 'Outdoor Coil Liquid temperature °Fx10', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Outdoor Coil Liquid temperature °Fx10', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7114: {'name': 'Processed indoor ambient temperature (rounded)', 'data': [
         {'n': 'Indoor ambient temperature in degrees F', 't': 'i16', 'o': 0, 's': 2},
@@ -15617,13 +15618,13 @@ ERD_DEFS = {
         {'n': 'Outdoor ambient temperature in degrees F', 't': 'i16', 'o': 0, 's': 2},
     ]},
     0x7116: {'name': 'Estimated External Thermostat Target Setpoint Temperature', 'data': [
-        {'n': 'Estimated Target Setpoint Temperature °Fx10', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Estimated Target Setpoint Temperature °Fx10', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7117: {'name': 'Target Dew Point temperature', 'data': [
-        {'n': 'Target Dew Point temperature °Fx10', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Target Dew Point temperature °Fx10', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7118: {'name': 'Measured Dew Point temperature', 'data': [
-        {'n': 'Measured Dew Point temperature °Fx10', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Measured Dew Point temperature °Fx10', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7120: {'name': 'External control input state', 'data': [
         {'n': 'CDC', 't': 'u8', 'o': 0, 's': 1, 'b': (0, 1)},
@@ -15935,12 +15936,12 @@ ERD_DEFS = {
         {'n': 'Auxiliary Input Configuration', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Central Desk Control', 1: 'Occupancy Control', 255: 'Request Consumed'}},
     ]},
     0x746E: {'name': 'Heat Pump Lockout Temperature Status', 'data': [
-        {'n': 'Heat Pump Lockout Temperature Status.Heat Pump Lockout Temperature in Fahrenheit x 10', 't': 'i16', 'o': 0, 's': 2},
-        {'n': 'Heat Pump Lockout Temperature Status.Minimum Allowed Temperature in Fahrenheit x 10', 't': 'i16', 'o': 2, 's': 2},
-        {'n': 'Heat Pump Lockout Temperature Status.Maximum Allowed Temperature in Fahrenheit x 10', 't': 'i16', 'o': 4, 's': 2},
+        {'n': 'Heat Pump Lockout Temperature Status.Heat Pump Lockout Temperature in Fahrenheit x 10', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Heat Pump Lockout Temperature Status.Minimum Allowed Temperature in Fahrenheit x 10', 't': 'i16', 'o': 2, 's': 2, 'sc': 10.0},
+        {'n': 'Heat Pump Lockout Temperature Status.Maximum Allowed Temperature in Fahrenheit x 10', 't': 'i16', 'o': 4, 's': 2, 'sc': 10.0},
     ]},
     0x746F: {'name': 'Heat Pump Lockout Temperature Request', 'data': [
-        {'n': 'Heat Pump Lockout Temperature in Fahrenheit x 10', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Heat Pump Lockout Temperature in Fahrenheit x 10', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7470: {'name': 'Input Current Limiting Status', 'data': [
         {'n': 'User Set Input Current Limiting Status', 't': 'u8', 'o': 0, 's': 1},
@@ -15987,10 +15988,10 @@ ERD_DEFS = {
         {'n': 'EEV2 Actual Position', 't': 'u16', 'o': 0, 's': 2},
     ]},
     0x7516: {'name': 'Target Superheat Temperature', 'data': [
-        {'n': 'Target superheat temperature °Fx10', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Target superheat temperature °Fx10', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7517: {'name': 'Current Superheat Temperature', 'data': [
-        {'n': 'Current superheat temperature °Fx10', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Current superheat temperature °Fx10', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7518: {'name': 'EEV Linear Controller Desired Position', 'data': [
         {'n': 'EEV Linear Controller Desired Position', 't': 'i16', 'o': 0, 's': 2},
@@ -16011,7 +16012,7 @@ ERD_DEFS = {
         {'n': 'Inverter IGBT Power in Watts.', 't': 'u16', 'o': 0, 's': 2},
     ]},
     0x7612: {'name': 'Inverter IGBT Temperature', 'data': [
-        {'n': 'Inverter IGBT temperature °Cx10', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Inverter IGBT temperature °Cx10', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7700: {'name': 'Power Status', 'data': [
         {'n': 'Power Enabled', 't': 'bool', 'o': 0, 's': 1},
@@ -16036,28 +16037,28 @@ ERD_DEFS = {
         {'n': 'Reserved', 't': 'bool', 'o': 0, 's': 4, 'b': (0, 8)},
     ]},
     0x7705: {'name': 'Temperature Setpoint Step Size Status', 'data': [
-        {'n': 'Minimum Step Size in Fahrenheit operation in Fahrenheit x 10', 't': 'u8', 'o': 0, 's': 1},
-        {'n': 'Minimum Step Size in Celsius operation in Celsius x 10', 't': 'u8', 'o': 1, 's': 1},
+        {'n': 'Minimum Step Size in Fahrenheit operation in Fahrenheit x 10', 't': 'u8', 'o': 0, 's': 1, 'sc': 10.0},
+        {'n': 'Minimum Step Size in Celsius operation in Celsius x 10', 't': 'u8', 'o': 1, 's': 1, 'sc': 10.0},
     ]},
     0x7706: {'name': 'User Heating Setpoint Status', 'data': [
-        {'n': 'User Heating Setpoint Temperature in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'User Heating Setpoint Temperature in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7707: {'name': 'User Heating Setpoint Request', 'data': [
-        {'n': 'User Heating Setpoint Temperature in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'User Heating Setpoint Temperature in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7708: {'name': 'User Heating Setpoint Configured Range', 'data': [
-        {'n': 'User Heating Minimum Allowed Setpoint in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'User Heating Maximum Allowed Setpoint in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2},
+        {'n': 'User Heating Minimum Allowed Setpoint in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'User Heating Maximum Allowed Setpoint in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x7709: {'name': 'User Cooling Setpoint Status', 'data': [
-        {'n': 'User Cooling Setpoint Temperature in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'User Cooling Setpoint Temperature in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x770A: {'name': 'User Cooling Setpoint Request', 'data': [
-        {'n': 'User Cooling Setpoint Temperature in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'User Cooling Setpoint Temperature in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x770B: {'name': 'User Cooling Setpoint Configured Range', 'data': [
-        {'n': 'User Cooling Minimum Allowed Setpoint in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'User Cooling Maximum Allowed Setpoint in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2},
+        {'n': 'User Cooling Minimum Allowed Setpoint in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'User Cooling Maximum Allowed Setpoint in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x770C: {'name': 'User Temperature Setpoint Limit Configurable Bitmap', 'data': [
         {'n': 'User Heating Setpoint Minimum Limit is Configurable', 't': 'bool', 'o': 0, 's': 4, 'b': (24, 1)},
@@ -16070,32 +16071,32 @@ ERD_DEFS = {
         {'n': 'Reserved', 't': 'bool', 'o': 0, 's': 4, 'b': (0, 8)},
     ]},
     0x770D: {'name': 'User Heating Setpoint Minimum Limit Request', 'data': [
-        {'n': 'User Heating Setpoint Minimum Limit Request in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'User Heating Setpoint Minimum Limit Request in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x770E: {'name': 'User Heating Setpoint Minimum Limit Allowed Range', 'data': [
-        {'n': 'User Heating Setpoint Minimum Limit - Minimum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'User Heating Setpoint Minimum Limit - Maximum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2},
+        {'n': 'User Heating Setpoint Minimum Limit - Minimum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'User Heating Setpoint Minimum Limit - Maximum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x770F: {'name': 'User Heating Setpoint Maximum Limit Request', 'data': [
-        {'n': 'User Heating Setpoint Maximum Limit Request in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'User Heating Setpoint Maximum Limit Request in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7710: {'name': 'User Heating Setpoint Maximum Limit Allowed Range', 'data': [
-        {'n': 'User Heating Setpoint Maximum Limit - Minimum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'User Heating Setpoint Maximum Limit - Maximum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2},
+        {'n': 'User Heating Setpoint Maximum Limit - Minimum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'User Heating Setpoint Maximum Limit - Maximum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x7711: {'name': 'User Cooling Setpoint Minimum Limit Request', 'data': [
-        {'n': 'User Cooling Setpoint Minimum Limit Request in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'User Cooling Setpoint Minimum Limit Request in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7712: {'name': 'User Cooling Setpoint Minimum Limit Allowed Range', 'data': [
-        {'n': 'User Cooling Setpoint Minimum Limit - Minimum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'User Cooling Setpoint Minimum Limit - Maximum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2},
+        {'n': 'User Cooling Setpoint Minimum Limit - Minimum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'User Cooling Setpoint Minimum Limit - Maximum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x7713: {'name': 'User Cooling Setpoint Maximum Limit Request', 'data': [
-        {'n': 'User Cooling Setpoint Maximum Limit Request in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'User Cooling Setpoint Maximum Limit Request in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7714: {'name': 'User Cooling Setpoint Maximum Limit Allowed Range', 'data': [
-        {'n': 'User Cooling Setpoint Maximum Limit - Minimum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'User Cooling Setpoint Maximum Limit - Maximum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2},
+        {'n': 'User Cooling Setpoint Maximum Limit - Minimum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'User Cooling Setpoint Maximum Limit - Maximum Allowed Value in Fahrenheit x 10', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x7718: {'name': 'Heat System Mode Fan Setting Status', 'data': [
         {'n': 'Fan Setting', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Low', 1: 'High'}},
@@ -16216,7 +16217,7 @@ ERD_DEFS = {
         {'n': 'Refrigerant Leak Sensor Communication Error', 't': 'bool', 'o': 0, 's': 1},
     ]},
     0x7855: {'name': 'Refrigerant Leak Sensor LFL Percentage x10', 'data': [
-        {'n': 'Refrigerant Leak Sensor Percent LFL x10', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Refrigerant Leak Sensor Percent LFL x10', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7856: {'name': 'Refrigerant Leak Sensor Critical Leakage Error', 'data': [
         {'n': 'Refrigerant Leak Sensor Critical Leakage Error', 't': 'bool', 'o': 0, 's': 1},
@@ -16366,18 +16367,18 @@ ERD_DEFS = {
         {'n': '4 way valve Status', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Cool', 1: 'Heat'}},
     ]},
     0x7903: {'name': 'Inverter Volts and Amps', 'data': [
-        {'n': 'Inverter Volts (Tenth of a Volt)', 't': 'u16', 'o': 0, 's': 2},
-        {'n': 'Inverter Amps (Tenth of an Amp)', 't': 'u16', 'o': 2, 's': 2},
+        {'n': 'Inverter Volts (Tenth of a Volt)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Inverter Amps (Tenth of an Amp)', 't': 'u16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x7904: {'name': 'Compressor speed actual', 'data': [
         {'n': 'Compressor Speed (Hz)', 't': 'u8', 'o': 0, 's': 1},
     ]},
     0x7905: {'name': 'Compressor Suction Temperature (Ts) and Discharge Temperature (Td)', 'data': [
-        {'n': 'Td Temperature (F x 10)', 't': 'i16', 'o': 0, 's': 2},
-        {'n': 'Ts Temperature (F x 10)', 't': 'i16', 'o': 2, 's': 2},
+        {'n': 'Td Temperature (F x 10)', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Ts Temperature (F x 10)', 't': 'i16', 'o': 2, 's': 2, 'sc': 10.0},
     ]},
     0x7906: {'name': 'Outdoor Pipe temperature (Toci)', 'data': [
-        {'n': 'Toci Temperature (F x 10)', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Toci Temperature (F x 10)', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7907: {'name': 'Position of Expansion valve EEV0', 'data': [
         {'n': 'EEV0 position', 't': 'u16', 'o': 0, 's': 2},
@@ -16387,18 +16388,18 @@ ERD_DEFS = {
         {'n': 'Low Pressure Switch Status', 't': 'enum', 'o': 1, 's': 1, 'v': {0: 'Pressure Switch open', 1: 'Pressure Switch closed'}},
     ]},
     0x790E: {'name': 'ODU Gas Pipe temperatures (Tc1 - A,B,C,D,E)', 'data': [
-        {'n': 'Tc1-A Temperature (F x 10)', 't': 'i16', 'o': 0, 's': 2},
-        {'n': 'Tc1-B Temperature (F x 10)', 't': 'i16', 'o': 2, 's': 2},
-        {'n': 'Tc1-C Temperature (F x 10)', 't': 'i16', 'o': 4, 's': 2},
-        {'n': 'Tc1-D Temperature (F x 10)', 't': 'i16', 'o': 6, 's': 2},
-        {'n': 'Tc1-E Temperature (F x 10)', 't': 'i16', 'o': 8, 's': 2},
+        {'n': 'Tc1-A Temperature (F x 10)', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Tc1-B Temperature (F x 10)', 't': 'i16', 'o': 2, 's': 2, 'sc': 10.0},
+        {'n': 'Tc1-C Temperature (F x 10)', 't': 'i16', 'o': 4, 's': 2, 'sc': 10.0},
+        {'n': 'Tc1-D Temperature (F x 10)', 't': 'i16', 'o': 6, 's': 2, 'sc': 10.0},
+        {'n': 'Tc1-E Temperature (F x 10)', 't': 'i16', 'o': 8, 's': 2, 'sc': 10.0},
     ]},
     0x790F: {'name': 'ODU Liquid Pipe temperatures (Tc2 - A,B,C,D,E)', 'data': [
-        {'n': 'Tc2-A Temperature (F x 10)', 't': 'i16', 'o': 0, 's': 2},
-        {'n': 'Tc2-B Temperature (F x 10)', 't': 'i16', 'o': 2, 's': 2},
-        {'n': 'Tc2-C Temperature (F x 10)', 't': 'i16', 'o': 4, 's': 2},
-        {'n': 'Tc2-D Temperature (F x 10)', 't': 'i16', 'o': 6, 's': 2},
-        {'n': 'Tc2-E Temperature (F x 10)', 't': 'i16', 'o': 8, 's': 2},
+        {'n': 'Tc2-A Temperature (F x 10)', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
+        {'n': 'Tc2-B Temperature (F x 10)', 't': 'i16', 'o': 2, 's': 2, 'sc': 10.0},
+        {'n': 'Tc2-C Temperature (F x 10)', 't': 'i16', 'o': 4, 's': 2, 'sc': 10.0},
+        {'n': 'Tc2-D Temperature (F x 10)', 't': 'i16', 'o': 6, 's': 2, 'sc': 10.0},
+        {'n': 'Tc2-E Temperature (F x 10)', 't': 'i16', 'o': 8, 's': 2, 'sc': 10.0},
     ]},
     0x7910: {'name': 'Compressor Speed Limiting Factor', 'data': [
         {'n': 'Compressor Speed Limited by Input current', 't': 'bool', 'o': 0, 's': 1},
@@ -16419,7 +16420,7 @@ ERD_DEFS = {
         {'n': 'Compressor Crankcase Heater', 't': 'bool', 'o': 0, 's': 1},
     ]},
     0x7913: {'name': 'Inverter Module Temperature', 'data': [
-        {'n': 'Inverter Module Temperature (F x 10)', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Inverter Module Temperature (F x 10)', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7914: {'name': 'Defrost status and control', 'data': [
         {'n': 'Defrost State', 't': 'bool', 'o': 0, 's': 1},
@@ -16716,27 +16717,27 @@ ERD_DEFS = {
     0x79B3: {'name': 'Compressor Minimum Runtime allowable range', 'data': [
         {'n': 'Compressor Minimum Runtime minimum allowable in minutes', 't': 'u8', 'o': 0, 's': 1},
         {'n': 'Compressor Minimum Runtime maximum allowable in minutes', 't': 'u8', 'o': 1, 's': 1},
-        {'n': 'Compressor Minimum Runtime step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1},
+        {'n': 'Compressor Minimum Runtime step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1, 'sc': 10.0},
     ]},
     0x79B4: {'name': 'Compressor Minimum Idletime allowable range', 'data': [
         {'n': 'Compressor Minimum Idletime minimum allowable in minutes', 't': 'u8', 'o': 0, 's': 1},
         {'n': 'Compressor Minimum Idletime maximum allowable in minutes', 't': 'u8', 'o': 1, 's': 1},
-        {'n': 'Compressor Minimum Idletime step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1},
+        {'n': 'Compressor Minimum Idletime step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1, 'sc': 10.0},
     ]},
     0x79B5: {'name': 'Compressor Maximum Stage1 Runtime allowable range', 'data': [
         {'n': 'Compressor Maximum Stage1 Runtime minimum allowable in minutes', 't': 'u8', 'o': 0, 's': 1},
         {'n': 'Compressor Maximum Stage1 Runtime maximum allowable in minutes', 't': 'u8', 'o': 1, 's': 1},
-        {'n': 'Compressor Maximum Stage1 Runtime step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1},
+        {'n': 'Compressor Maximum Stage1 Runtime step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1, 'sc': 10.0},
     ]},
     0x79B6: {'name': 'Compressor Minimum Stage2 Temperature Delta allowable range', 'data': [
         {'n': 'Compressor Minimum Stage2 Temperature Delta minimum allowable in degrees F', 't': 'u8', 'o': 0, 's': 1},
         {'n': 'Compressor Minimum Stage2 Temperature Delta maximum allowable in degrees F', 't': 'u8', 'o': 1, 's': 1},
-        {'n': 'Compressor Minimum Stage2 Temperature Delta step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1},
+        {'n': 'Compressor Minimum Stage2 Temperature Delta step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1, 'sc': 10.0},
     ]},
     0x79B7: {'name': 'Indoor Fan Minimum Delay allowable range', 'data': [
         {'n': 'Indoor Fan Minimum Delay minimum allowable in minutes', 't': 'u8', 'o': 0, 's': 1},
         {'n': 'Indoor Fan Minimum Delay maximum allowable in minutes', 't': 'u8', 'o': 1, 's': 1},
-        {'n': 'Indoor Fan Minimum Delay step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1},
+        {'n': 'Indoor Fan Minimum Delay step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1, 'sc': 10.0},
     ]},
     0x79B8: {'name': 'Blower Minimum Runtime allowable values', 'data': [
         {'n': 'Blower Minimum Runtime allowable values', 't': 'enum', 'o': 0, 's': 1, 'v': {0: '30 seconds', 1: '1 minute', 2: '2 minutes', 3: '3 minutes', 4: '4 minutes', 5: '5 minutes', 6: '6 minutes', 7: '7 minutes', 8: '8 minutes', 9: '9 minutes', 10: '10 minutes', 11: '11 minutes', 12: '12 minutes', 13: '13 minutes', 14: '14 minutes', 15: '15 minutes', 16: '30 minutes', 17: '40 minutes', 18: '50 minutes', 19: '55 minutes'}},
@@ -16746,22 +16747,22 @@ ERD_DEFS = {
     0x79B9: {'name': 'Auto Mode Temperature Deadband allowable range', 'data': [
         {'n': 'Auto Mode Temperature Deadband minimum allowable in degrees F', 't': 'u8', 'o': 0, 's': 1},
         {'n': 'Auto Mode Temperature Deadband maximum allowable in degrees F', 't': 'u8', 'o': 1, 's': 1},
-        {'n': 'Auto Mode Temperature Deadband step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1},
+        {'n': 'Auto Mode Temperature Deadband step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1, 'sc': 10.0},
     ]},
     0x79BA: {'name': 'Minimum Heating Time allowable range', 'data': [
         {'n': 'Minimum Heating Time minimum allowable in minutes', 't': 'u8', 'o': 0, 's': 1},
         {'n': 'Minimum Heating Time maximum allowable in minutes', 't': 'u8', 'o': 1, 's': 1},
-        {'n': 'Minimum Heating Time step size (X10) min/max allowable', 't': 'u8', 'o': 2, 's': 1},
+        {'n': 'Minimum Heating Time step size (X10) min/max allowable', 't': 'u8', 'o': 2, 's': 1, 'sc': 10.0},
     ]},
     0x79BB: {'name': 'Auxiliary Heat Minimum Temperature Delta allowable range', 'data': [
         {'n': 'Aux Heat Minimum Temperature Delta minimum allowable setting in degrees F', 't': 'u8', 'o': 0, 's': 1},
         {'n': 'Aux Heat Minimum Temperature Delta maximum allowable setting in degrees F', 't': 'u8', 'o': 1, 's': 1},
-        {'n': 'Aux Heat Minimum Temperature Delta step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1},
+        {'n': 'Aux Heat Minimum Temperature Delta step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1, 'sc': 10.0},
     ]},
     0x79BC: {'name': 'Indoor Ambient Temperature Sensor Calibration allowable range', 'data': [
         {'n': 'Indoor Ambient Temperature Sensor Calibration minimum allowable in degrees F', 't': 'i8', 'o': 0, 's': 1},
         {'n': 'Indoor Ambient Temperature Sensor Calibration maximum allowable in degrees F', 't': 'i8', 'o': 1, 's': 1},
-        {'n': 'Indoor Ambient Temperature Sensor Calibration step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1},
+        {'n': 'Indoor Ambient Temperature Sensor Calibration step size (X10) for min/max allowable', 't': 'u8', 'o': 2, 's': 1, 'sc': 10.0},
     ]},
     0x79BD: {'name': 'Fan Operating Mode Status', 'data': [
         {'n': 'Fan Operating Mode', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Auto', 1: 'On', 2: 'Circulate', 255: 'Fan Not Currently Available'}},
@@ -16776,15 +16777,15 @@ ERD_DEFS = {
         {'n': 'Reserved', 't': 'u8', 'o': 0, 's': 1, 'b': (3, 5)},
     ]},
     0x79C0: {'name': 'Indoor Temperature Chassis/Install Adjustment Status', 'data': [
-        {'n': 'Indoor Ambient Temperature Adjustment in F (X100)', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Indoor Ambient Temperature Adjustment in F (X100)', 't': 'i16', 'o': 0, 's': 2, 'sc': 100.0},
         {'n': 'Reserved', 't': 'i16', 'o': 2, 's': 2},
     ]},
     0x79C1: {'name': 'Indoor Temperature Chassis/Install Adjustment Request', 'data': [
-        {'n': 'Indoor Ambient Temperature Adjustment in F (X100)', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Indoor Ambient Temperature Adjustment in F (X100)', 't': 'i16', 'o': 0, 's': 2, 'sc': 100.0},
         {'n': 'Reserved', 't': 'i16', 'o': 2, 's': 2},
     ]},
     0x79C2: {'name': 'Ambient Temperature Sensor Status', 'data': [
-        {'n': 'Ambient Temperature in F (X100, 2sec avg)', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Ambient Temperature in F (X100, 2sec avg)', 't': 'i16', 'o': 0, 's': 2, 'sc': 100.0},
     ]},
     0x79C3: {'name': 'Compressor Minimum Stage2 Temperature Delta Status', 'data': [
         {'n': 'Compressor Minimum Stage2 Temperature Delta in degrees F', 't': 'u8', 'o': 0, 's': 1},
@@ -16793,16 +16794,16 @@ ERD_DEFS = {
         {'n': 'Compressor Minimum Stage2 Temperature Delta in degrees F', 't': 'u8', 'o': 0, 's': 1},
     ]},
     0x79C5: {'name': 'Blower Minimum Runtime Status', 'data': [
-        {'n': 'Blower Minimum Runtime in minutes (X10)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Blower Minimum Runtime in minutes (X10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x79C6: {'name': 'Blower Minimum Runtime Request', 'data': [
-        {'n': 'Blower Minimum Runtime in minutes (X10)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Blower Minimum Runtime in minutes (X10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x79C7: {'name': 'Indoor Fan Delay Status', 'data': [
-        {'n': 'Indoor Fan Delay in minutes (X10)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Indoor Fan Delay in minutes (X10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x79C8: {'name': 'Indoor Fan Delay Request', 'data': [
-        {'n': 'Indoor Fan Delay in minutes (X10)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Indoor Fan Delay in minutes (X10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x79C9: {'name': 'Minimum Heat Time Status', 'data': [
         {'n': 'Minimum Heat Time in minutes', 't': 'u16', 'o': 0, 's': 2},
@@ -16811,16 +16812,16 @@ ERD_DEFS = {
         {'n': 'Minimum Heat Time in minutes', 't': 'u16', 'o': 0, 's': 2},
     ]},
     0x79CB: {'name': 'Auxiliary Heat Minimum Temperature Delta Status', 'data': [
-        {'n': 'Auxiliary Heat Minimum Temperature Delta in degrees F (X10)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Auxiliary Heat Minimum Temperature Delta in degrees F (X10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x79CC: {'name': 'Auxiliary Heat Minimum Temperature Delta Request', 'data': [
-        {'n': 'Auxiliary Heat Minimum Temperature Delta in degrees F (X10)', 't': 'u16', 'o': 0, 's': 2},
+        {'n': 'Auxiliary Heat Minimum Temperature Delta in degrees F (X10)', 't': 'u16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x79CD: {'name': 'Indoor Ambient Temperature Sensor Calibration Status', 'data': [
-        {'n': 'Indoor Ambient Temperature Sensor Calibration in degrees F (X10)', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Indoor Ambient Temperature Sensor Calibration in degrees F (X10)', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x79CE: {'name': 'Indoor Ambient Temperature Sensor Calibration Request', 'data': [
-        {'n': 'Indoor Ambient Temperature Sensor Calibration in degrees F (X10)', 't': 'i16', 'o': 0, 's': 2},
+        {'n': 'Indoor Ambient Temperature Sensor Calibration in degrees F (X10)', 't': 'i16', 'o': 0, 's': 2, 'sc': 10.0},
     ]},
     0x7A00: {'name': 'WAC Fan Setting', 'data': [
         {'n': 'Fan Speed', 't': 'enum', 'o': 0, 's': 1, 'v': {1: 'Auto', 2: 'Low', 4: 'Medium', 8: 'High', 16: 'Smart Dry'}},
@@ -19239,7 +19240,7 @@ ERD_DEFS = {
         {'n': 'Appliance Cold Water Usage Estimated or Measured Flag', 't': 'enum', 'o': 0, 's': 1, 'v': {0: 'Estimated', 1: 'Measured'}},
     ]},
     0xD01C: {'name': 'Appliance Cumulative Gas Usage', 'data': [
-        {'n': 'Cumulative Gas Usage (Cubic Feet x10)', 't': 'u32', 'o': 0, 's': 4},
+        {'n': 'Cumulative Gas Usage (Cubic Feet x10)', 't': 'u32', 'o': 0, 's': 4, 'sc': 10.0},
     ]},
     0xD01D: {'name': 'Appliance Gas Usage Update Period in Minutes', 'data': [
         {'n': 'Appliance Gas Usage Minimum Update Period (Min)', 't': 'u8', 'o': 0, 's': 1},
