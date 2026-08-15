@@ -8,7 +8,7 @@ except ImportError:
     except ImportError:
         GraphTimeDelta = None
 
-from erd_definitions import ERD_NAMES
+from erd_definitions import ERD_DEFS, ERD_NAMES
 
 
 # CRC-16/CCITT: polynomial 0x1021, seed 0x1021
@@ -260,13 +260,73 @@ class GbusHLA(HighLevelAnalyzer):
         erd = (erd_bytes[0] << 8) | erd_bytes[1]
         return self._sub_range('erd', self._erd_value(erd), times, start, start + 2)
 
-    def _sub_data(self, data_bytes, times, start):
+    def _sub_data(self, data_bytes, times, start, erd=None):
         size = data_bytes[0]
         data = data_bytes[1:]
         value = 'size={}'.format(size)
-        if data:
+        decoded = self._decode_erd_value(erd, data) if erd is not None else None
+        if decoded:
+            value += ' {}'.format(decoded)
+        elif data:
             value += ' data={}'.format(data.hex(' '))
         return self._sub_range('data', value, times, start, len(times))
+
+    def _decode_erd_value(self, erd, data):
+        if erd is None or erd not in ERD_DEFS:
+            return None
+        fields = ERD_DEFS[erd].get('data', [])
+        if not fields:
+            return None
+        parts = []
+        for f in fields:
+            val = self._decode_field(f, data)
+            if val:
+                parts.append('{}={}'.format(f['n'], val))
+        return ', '.join(parts) if parts else None
+
+    def _decode_field(self, f, data):
+        t = f['t']
+        off = f['o']
+        size = f['s']
+
+        if t == 'string':
+            chunk = data[off:]
+            if not chunk:
+                return None
+            raw = chunk.split(b'\x00')[0]
+            s = raw.decode('ascii', errors='replace')
+            return '"{}"'.format(s) if s else None
+
+        if off + size > len(data):
+            return None
+
+        chunk = data[off:off + size]
+
+        if t == 'enum':
+            if 'b' in f:
+                bit_off, bit_size = f['b']
+                ival = (int.from_bytes(chunk, 'big') >> bit_off) & ((1 << bit_size) - 1)
+            else:
+                ival = int.from_bytes(chunk, 'big')
+            name = f.get('v', {}).get(ival)
+            return name if name is not None else str(ival)
+
+        if t in ('u8', 'u16', 'u32', 'i8', 'i16', 'i32'):
+            signed = t.startswith('i')
+            return str(int.from_bytes(chunk, 'big', signed=signed))
+
+        if t == 'bool':
+            if 'b' in f:
+                bit_off, bit_size = f['b']
+                ival = (int.from_bytes(chunk, 'big') >> bit_off) & ((1 << bit_size) - 1)
+            else:
+                ival = int.from_bytes(chunk, 'big')
+            return 'true' if ival else 'false'
+
+        if t == 'raw':
+            return chunk.hex(' ')
+
+        return chunk.hex(' ')
 
     def _emit_payload_frames(self, cmd, payload, times):
         frames = []
@@ -282,12 +342,12 @@ class GbusHLA(HighLevelAnalyzer):
                 frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[0]), times[0]))
                 frames.append(self._sub('field', 'Result {}'.format(self._read_result(p[1])), times[1]))
                 frames.append(self._sub_erd(p[2:4], times, 2))
-                frames.append(self._sub_data(p[4:], times, 4))
+                frames.append(self._sub_data(p[4:], times, 4, (p[2] << 8) | p[3]))
         elif cmd == 0xA2:  # Write Request: [req_id][erd_h][erd_l][size][data]
             if n >= 5:
                 frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[0]), times[0]))
                 frames.append(self._sub_erd(p[1:3], times, 1))
-                frames.append(self._sub_data(p[3:], times, 3))
+                frames.append(self._sub_data(p[3:], times, 3, (p[1] << 8) | p[2]))
         elif cmd == 0xA3:  # Write Response: [req_id][result][erd_h][erd_l]
             if n >= 5:
                 frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[0]), times[0]))
@@ -307,7 +367,7 @@ class GbusHLA(HighLevelAnalyzer):
                 frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[1]), times[1]))
                 frames.append(self._sub('field', 'Count {}'.format(p[2]), times[2]))
                 frames.append(self._sub_erd(p[3:5], times, 3))
-                frames.append(self._sub_data(p[5:], times, 5))
+                frames.append(self._sub_data(p[5:], times, 5, (p[3] << 8) | p[4]))
         elif cmd == 0xA7:  # Publication Ack: [context][req_id]
             if n >= 2:
                 frames.append(self._sub('field', 'Context 0x{:02X}'.format(p[0]), times[0]))
@@ -319,13 +379,13 @@ class GbusHLA(HighLevelAnalyzer):
                 frames.append(self._sub('field', 'Count {}'.format(p[0]), times[0]))
                 frames.append(self._sub_erd(p[1:3], times, 1))
                 if n >= 4:
-                    frames.append(self._sub_data(p[3:], times, 3))
+                    frames.append(self._sub_data(p[3:], times, 3, (p[1] << 8) | p[2]))
         elif cmd == 0xF1:  # GEA2 Write: [count][erd_h][erd_l][size?][data?]
             if n >= 3:
                 frames.append(self._sub('field', 'Count {}'.format(p[0]), times[0]))
                 frames.append(self._sub_erd(p[1:3], times, 1))
                 if n >= 4:
-                    frames.append(self._sub_data(p[3:], times, 3))
+                    frames.append(self._sub_data(p[3:], times, 3, (p[1] << 8) | p[2]))
         else:
             if n:
                 frames.append(self._sub_range('data', p.hex(' '), times, 0, n))
@@ -336,23 +396,42 @@ class GbusHLA(HighLevelAnalyzer):
         p = payload
         n = len(p)
         erd = None
+        data = None
 
-        if cmd in (0xA0, 0xA2):
+        if cmd == 0xA0:
             if n >= 3:
                 erd = (p[1] << 8) | p[2]
-        elif cmd in (0xA1, 0xA3):
+        elif cmd == 0xA1:
+            if n >= 4:
+                erd = (p[2] << 8) | p[3]
+                if n >= 6:
+                    data = p[5:]
+        elif cmd == 0xA2:
+            if n >= 3:
+                erd = (p[1] << 8) | p[2]
+                if n >= 5:
+                    data = p[4:]
+        elif cmd == 0xA3:
             if n >= 4:
                 erd = (p[2] << 8) | p[3]
         elif cmd == 0xA6:
             if n >= 5:
                 erd = (p[3] << 8) | p[4]
+                if n >= 7:
+                    data = p[6:]
         elif cmd in (0xF0, 0xF1):
             if n >= 3:
                 erd = (p[1] << 8) | p[2]
+                if n >= 5:
+                    data = p[4:]
 
-        if erd is not None:
-            return 'ERD={}'.format(self._erd_value(erd))
-        return ''
+        if erd is None:
+            return ''
+        summary = 'ERD={}'.format(self._erd_value(erd))
+        decoded = self._decode_erd_value(erd, data) if data else None
+        if decoded:
+            summary += ' {}'.format(decoded)
+        return summary
 
     @staticmethod
     def _read_result(r):

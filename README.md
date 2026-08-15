@@ -42,6 +42,21 @@ STX(0xE2) DEST LEN SRC CMD PAYLOAD CRC16(2 bytes) ETX(0xE3)
 - **CRC**: CRC-16/CCITT (polynomial 0x1021, seed 0x1021), 2 bytes appended and verified on all data between STX and ETX
 - **LEN**: total logical frame length (start byte through end byte, inclusive)
 
+## ERD Value Decoding
+
+ERD payloads are decoded using the GE Appliance ERD definitions. Recognized types:
+
+| Type | Decoding |
+|------|----------|
+| `string` | ASCII (e.g. `"GEWW14250D2WW"`) |
+| `enum` | Symbolic name (e.g. `Dishwasher`, `Celsius`) |
+| `u8`/`u16`/`u32`/`i8`/`i16`/`i32` | Integer (signed where applicable) |
+| `bool` | `true`/`false` |
+| `raw` | Hex bytes |
+| bit fields | Bit range extracted and mapped |
+
+Multi-field ERDs are decoded field by field (e.g. Clock Time → `Hours=14, Minutes=27, Seconds=45`).
+
 ### Timeline Sub-Frames
 
 Each frame is decoded into the following sub-frames on the timeline:
@@ -52,10 +67,10 @@ Each frame is decoded into the following sub-frames on the timeline:
 | `dest` | Destination address |
 | `len` | Frame length |
 | `src` | Source address |
-| `cmd` | Command byte + name |
+| `cmd` | Command byte + name + ERD + decoded value |
 | `field` | Request ID, context, result, count, type |
-| `erd` | ERD reference + human-readable name (when known) |
-| `data` | Data size + payload bytes |
+| `erd` | ERD reference + human-readable name |
+| `data` | Data size + decoded value (or hex) |
 | `crc` | 2-byte checksum |
 | `etx` | End byte (0xE3) |
 | `ack` | Standalone ACK byte (0xE1) |
@@ -64,5 +79,13 @@ Each frame is decoded into the following sub-frames on the timeline:
 
 - [esphome-gea](https://github.com/mguaylam/esphome-gea) — ESPHome component
 - [tiny-gea-api](https://github.com/geappliances/tiny-gea-api) — Reference C library
-- [GE Appliances ERD Documentation](https://github.com/geappliances/public-appliance-api-documentation) — ERD name database (2,186 entries embedded)
+- [GE Appliances ERD Documentation](https://github.com/geappliances/public-appliance-api-documentation) — ERD definitions (2,186 entries)
 - [geabus-documentation](https://github.com/doitaljosh/geabus-documentation) — GE bus reverse-engineering notes
+
+### Regenerating ERD definitions
+
+`erd_definitions.py` is generated from `appliance_api_erd_definitions.json`:
+
+```
+python3 generate_erd_definitions.py
+```
