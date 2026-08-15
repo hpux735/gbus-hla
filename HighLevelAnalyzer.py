@@ -1,5 +1,13 @@
 from saleae.analyzers import HighLevelAnalyzer, AnalyzerFrame
 
+try:
+    from saleae.data import GraphTimeDelta
+except ImportError:
+    try:
+        from saleae.data.timing import GraphTimeDelta
+    except ImportError:
+        GraphTimeDelta = None
+
 from erd_definitions import ERD_NAMES
 
 
@@ -45,14 +53,14 @@ ACK_BYTE = 0xE1
 
 
 CMD_NAMES_GEA3 = {
-    0xA0: 'Read Req',
-    0xA1: 'Read Resp',
-    0xA2: 'Write Req',
-    0xA3: 'Write Resp',
-    0xA4: 'Sub-All',
-    0xA5: 'Sub-All Ack',
+    0xA0: 'Read Request',
+    0xA1: 'Read Response',
+    0xA2: 'Write Request',
+    0xA3: 'Write Response',
+    0xA4: 'Subscribe All',
+    0xA5: 'Subscribe All Ack',
     0xA6: 'Publication',
-    0xA7: 'Pub Ack',
+    0xA7: 'Publication Ack',
     0xA8: 'Host Startup',
 }
 
@@ -61,50 +69,70 @@ CMD_NAMES_GEA2 = {
     0xF1: 'Write',
 }
 
-
-def erd_name(erd_id):
-    if erd_id in ERD_NAMES:
-        return ERD_NAMES[erd_id]
-    return None
+READ_RESULTS = {0: 'success', 1: 'unsupported ERD', 2: 'busy'}
+WRITE_RESULTS = {0: 'success', 1: 'unsupported ERD', 2: 'incorrect size', 3: 'busy'}
+SUBSCRIBE_RESULTS = {0: 'success', 1: 'no available subscriptions'}
 
 
 class GbusHLA(HighLevelAnalyzer):
     result_types = {
-        'frame': {
-            'format': '{{data.cmd_name}} {{data.detail}}'
-        },
-        'ack': {
-            'format': 'ACK'
-        },
-        'error': {
-            'format': '{{data.reason}}'
-        },
+        'stx': {'format': 'Start {{data.value}}'},
+        'dest': {'format': 'Dest {{data.value}}'},
+        'len': {'format': 'Len {{data.value}}'},
+        'src': {'format': 'Src {{data.value}}'},
+        'cmd': {'format': '{{data.value}}'},
+        'field': {'format': '{{data.value}}'},
+        'erd': {'format': 'ERD {{data.value}}'},
+        'data': {'format': 'Data {{data.value}}'},
+        'crc': {'format': 'CRC {{data.value}}'},
+        'etx': {'format': 'End {{data.value}}'},
+        'ack': {'format': 'ACK'},
+        'error': {'format': '{{data.reason}}'},
     }
 
     def __init__(self):
-        self._buffer = []
-        self._frame_start = None
+        self._bytes = []
+        self._times = []
+        self._stx_start = None
+        self._stx_end = None
+        self._esc_start = None
         self._in_frame = False
         self._escaped = False
 
-    def decode(self, frame: AnalyzerFrame):
+    def decode(self, frame):
         if frame.type != 'data':
             return None
 
         data = frame.data.get('data', b'')
-        if frame.data.get('error', False):
+        if frame.data.get('error', False) or not data:
             return None
 
         results = []
-        for byte in data:
-            result = self._process_byte(byte, frame.start_time, frame.end_time)
+        n = len(data)
+
+        if n == 1:
+            result = self._process_byte(data[0], frame.start_time, frame.end_time)
             if result is not None:
-                if isinstance(result, list):
-                    results.extend(result)
-                elif isinstance(result, tuple):
-                    results.extend(result)
+                results = list(result) if isinstance(result, (list, tuple)) else [result]
+        else:
+            duration = float(frame.end_time - frame.start_time)
+            width = duration / n
+            gap = width * 0.001
+            for i, byte in enumerate(data):
+                start_sec = width * i
+                end_sec = duration if i == n - 1 else width * (i + 1) - gap
+                if GraphTimeDelta is not None:
+                    byte_start = frame.start_time + GraphTimeDelta(second=start_sec)
+                    byte_end = frame.start_time + GraphTimeDelta(second=end_sec)
                 else:
-                    results.append(result)
+                    byte_start = frame.start_time
+                    byte_end = frame.end_time
+                result = self._process_byte(byte, byte_start, byte_end)
+                if result is not None:
+                    if isinstance(result, (list, tuple)):
+                        results.extend(result)
+                    else:
+                        results.append(result)
 
         return results if results else None
 
@@ -112,44 +140,50 @@ class GbusHLA(HighLevelAnalyzer):
         if self._escaped:
             self._escaped = False
             if self._in_frame:
-                self._buffer.append(byte)
+                self._bytes.append(byte)
+                self._times.append((self._esc_start, end_time))
             return None
 
         if byte == ESC:
             self._escaped = True
+            self._esc_start = start_time
             return None
 
         if byte == STX:
             result = None
             if self._in_frame:
-                result = AnalyzerFrame('error', self._frame_start, start_time, {
-                    'reason': 'Unterminated frame (overlapping STX)'
+                result = AnalyzerFrame('error', self._stx_start, start_time, {
+                    'reason': 'Unterminated frame'
                 })
             self._in_frame = True
-            self._buffer = []
-            self._frame_start = start_time
+            self._bytes = []
+            self._times = []
+            self._stx_start = start_time
+            self._stx_end = end_time
             return result
 
         if self._in_frame:
             if byte == ETX:
-                return self._emit_frame(end_time)
-            self._buffer.append(byte)
+                return self._emit_frame(start_time, end_time)
+            self._bytes.append(byte)
+            self._times.append((start_time, end_time))
         elif byte == ACK_BYTE:
             return AnalyzerFrame('ack', start_time, end_time, {})
 
         return None
 
-    def _emit_frame(self, end_time):
+    def _emit_frame(self, etx_start, etx_end):
         self._in_frame = False
-        buf = bytes(self._buffer)
+        buf = bytes(self._bytes)
+        times = self._times
 
         if len(buf) < 5:
-            return AnalyzerFrame('error', self._frame_start, end_time, {
+            return AnalyzerFrame('error', self._stx_start, etx_end, {
                 'reason': 'Frame too short ({})'.format(len(buf))
             })
 
         if not crc16_check(buf):
-            return AnalyzerFrame('error', self._frame_start, end_time, {
+            return AnalyzerFrame('error', self._stx_start, etx_end, {
                 'reason': 'CRC mismatch'
             })
 
@@ -157,127 +191,188 @@ class GbusHLA(HighLevelAnalyzer):
         wire_len = buf[1]
         src = buf[2]
         cmd = buf[3]
-
         payload = buf[4:len(buf) - 2]
-        crc_bytes = buf[len(buf) - 2:]
+        crc_hi = buf[len(buf) - 2]
+        crc_lo = buf[len(buf) - 1]
 
         expected_len = len(buf) + 2
         if wire_len != expected_len:
-            return AnalyzerFrame('error', self._frame_start, end_time, {
+            return AnalyzerFrame('error', self._stx_start, etx_end, {
                 'reason': 'Length mismatch (wire={}, expected={})'.format(
                     wire_len, expected_len)
             })
 
+        _, cmd_name = self._cmd_info(cmd)
+        payload_times = times[4:len(buf) - 2]
+
+        frames = []
+
+        detail = self._payload_summary(cmd, payload)
+        cmd_label = '0x{:02X} {}'.format(cmd, cmd_name)
+        if detail:
+            cmd_label += ' {}'.format(detail)
+
+        frames.append(AnalyzerFrame('stx', self._stx_start, self._stx_end,
+                                    {'value': '0xE2'}))
+        frames.append(AnalyzerFrame('dest', times[0][0], times[0][1],
+                                    {'value': '0x{:02X}'.format(dest)}))
+        frames.append(AnalyzerFrame('len', times[1][0], times[1][1],
+                                    {'value': str(wire_len)}))
+        frames.append(AnalyzerFrame('src', times[2][0], times[2][1],
+                                    {'value': '0x{:02X}'.format(src)}))
+        frames.append(AnalyzerFrame('cmd', times[3][0], times[3][1],
+                                    {'value': cmd_label}))
+
+        frames.extend(self._emit_payload_frames(cmd, payload, payload_times))
+
+        crc_start = times[len(buf) - 2][0]
+        crc_end = times[len(buf) - 1][1]
+        frames.append(AnalyzerFrame('crc', crc_start, crc_end,
+                                    {'value': '{:02X}{:02X}'.format(crc_hi, crc_lo)}))
+
+        frames.append(AnalyzerFrame('etx', etx_start, etx_end, {'value': '0xE3'}))
+
+        return frames
+
+    def _cmd_info(self, cmd):
         if cmd in CMD_NAMES_GEA3:
-            protocol = 'GEA3'
-            cmd_name = CMD_NAMES_GEA3[cmd]
-        elif cmd in CMD_NAMES_GEA2:
-            protocol = 'GEA2'
-            cmd_name = CMD_NAMES_GEA2[cmd]
+            return 'GEA3', CMD_NAMES_GEA3[cmd]
+        if cmd in CMD_NAMES_GEA2:
+            return 'GEA2', CMD_NAMES_GEA2[cmd]
+        return '?', '0x{:02X}'.format(cmd)
+
+    @staticmethod
+    def _erd_value(erd):
+        name = ERD_NAMES.get(erd)
+        value = '0x{:04X}'.format(erd)
+        if name:
+            value += ' ({})'.format(name)
+        return value
+
+    def _sub(self, type, value, t):
+        return AnalyzerFrame(type, t[0], t[1], {'value': value})
+
+    def _sub_range(self, type, value, times, start, end):
+        return AnalyzerFrame(type, times[start][0], times[end - 1][1],
+                             {'value': value})
+
+    def _sub_erd(self, erd_bytes, times, start):
+        erd = (erd_bytes[0] << 8) | erd_bytes[1]
+        return self._sub_range('erd', self._erd_value(erd), times, start, start + 2)
+
+    def _sub_data(self, data_bytes, times, start):
+        size = data_bytes[0]
+        data = data_bytes[1:]
+        value = 'size={}'.format(size)
+        if data:
+            value += ' data={}'.format(data.hex(' '))
+        return self._sub_range('data', value, times, start, len(times))
+
+    def _emit_payload_frames(self, cmd, payload, times):
+        frames = []
+        p = payload
+        n = len(p)
+
+        if cmd == 0xA0:  # Read Request: [req_id][erd_h][erd_l]
+            if n >= 3:
+                frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[0]), times[0]))
+                frames.append(self._sub_erd(p[1:3], times, 1))
+        elif cmd == 0xA1:  # Read Response: [req_id][result][erd_h][erd_l][size][data]
+            if n >= 5:
+                frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[0]), times[0]))
+                frames.append(self._sub('field', 'Result {}'.format(self._read_result(p[1])), times[1]))
+                frames.append(self._sub_erd(p[2:4], times, 2))
+                frames.append(self._sub_data(p[4:], times, 4))
+        elif cmd == 0xA2:  # Write Request: [req_id][erd_h][erd_l][size][data]
+            if n >= 5:
+                frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[0]), times[0]))
+                frames.append(self._sub_erd(p[1:3], times, 1))
+                frames.append(self._sub_data(p[3:], times, 3))
+        elif cmd == 0xA3:  # Write Response: [req_id][result][erd_h][erd_l]
+            if n >= 5:
+                frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[0]), times[0]))
+                frames.append(self._sub('field', 'Result {}'.format(self._write_result(p[1])), times[1]))
+                frames.append(self._sub_erd(p[2:4], times, 2))
+        elif cmd == 0xA4:  # Subscribe All: [req_id][type]
+            if n >= 2:
+                frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[0]), times[0]))
+                frames.append(self._sub('field', self._subscribe_type(p[1]), times[1]))
+        elif cmd == 0xA5:  # Subscribe All Ack: [req_id][result]
+            if n >= 2:
+                frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[0]), times[0]))
+                frames.append(self._sub('field', 'Result {}'.format(self._subscribe_result(p[1])), times[1]))
+        elif cmd == 0xA6:  # Publication: [context][req_id][count][erd_h][erd_l][size][data]
+            if n >= 6:
+                frames.append(self._sub('field', 'Context 0x{:02X}'.format(p[0]), times[0]))
+                frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[1]), times[1]))
+                frames.append(self._sub('field', 'Count {}'.format(p[2]), times[2]))
+                frames.append(self._sub_erd(p[3:5], times, 3))
+                frames.append(self._sub_data(p[5:], times, 5))
+        elif cmd == 0xA7:  # Publication Ack: [context][req_id]
+            if n >= 2:
+                frames.append(self._sub('field', 'Context 0x{:02X}'.format(p[0]), times[0]))
+                frames.append(self._sub('field', 'ReqID 0x{:02X}'.format(p[1]), times[1]))
+        elif cmd == 0xA8:  # Host Startup: (no payload)
+            pass
+        elif cmd == 0xF0:  # GEA2 Read: [count][erd_h][erd_l][size?][data?]
+            if n >= 3:
+                frames.append(self._sub('field', 'Count {}'.format(p[0]), times[0]))
+                frames.append(self._sub_erd(p[1:3], times, 1))
+                if n >= 4:
+                    frames.append(self._sub_data(p[3:], times, 3))
+        elif cmd == 0xF1:  # GEA2 Write: [count][erd_h][erd_l][size?][data?]
+            if n >= 3:
+                frames.append(self._sub('field', 'Count {}'.format(p[0]), times[0]))
+                frames.append(self._sub_erd(p[1:3], times, 1))
+                if n >= 4:
+                    frames.append(self._sub_data(p[3:], times, 3))
         else:
-            protocol = '?'
-            cmd_name = '0x{:02X}'.format(cmd)
+            if n:
+                frames.append(self._sub_range('data', p.hex(' '), times, 0, n))
 
-        detail = self._decode_payload(cmd, payload)
+        return frames
 
-        return AnalyzerFrame('frame', self._frame_start, end_time, {
-            'dest': '0x{:02X}'.format(dest),
-            'src': '0x{:02X}'.format(src),
-            'cmd': '0x{:02X}'.format(cmd),
-            'cmd_name': cmd_name,
-            'protocol': protocol,
-            'length': wire_len,
-            'payload': payload.hex(' ') if payload else '',
-            'crc': '{:02X} {:02X}'.format(crc_bytes[0],
-                                          crc_bytes[1]) if len(crc_bytes) == 2 else '',
-            'detail': detail or '',
-            'summary': '{} src={} dest={}'.format(cmd_name,
-                                                  '0x{:02X}'.format(src),
-                                                  '0x{:02X}'.format(dest)),
-        })
+    def _payload_summary(self, cmd, payload):
+        p = payload
+        n = len(p)
+        erd = None
 
-    def _decode_payload(self, cmd, payload):
-        def erd_str(erd):
-            name = erd_name(erd)
-            if name:
-                return 'ERD=0x{:04X} ({})'.format(erd, name)
-            return 'ERD=0x{:04X}'.format(erd)
-
-        if cmd == 0xA0:
-            if len(payload) >= 3:
-                rid = payload[0]
-                erd = (payload[1] << 8) | payload[2]
-                return 'req_id=0x{:02X} {}'.format(rid, erd_str(erd))
-        elif cmd == 0xA1:
-            if len(payload) >= 4:
-                rid = payload[0]
-                erd = (payload[1] << 8) | payload[2]
-                sz = payload[3]
-                d = payload[4:] if len(payload) > 4 else b''
-                return 'req_id=0x{:02X} {} size={} data={}'.format(
-                    rid, erd_str(erd), sz, d.hex(' '))
-        elif cmd == 0xA2:
-            if len(payload) >= 4:
-                rid = payload[0]
-                erd = (payload[1] << 8) | payload[2]
-                sz = payload[3]
-                d = payload[4:] if len(payload) > 4 else b''
-                return 'req_id=0x{:02X} {} size={} data={}'.format(
-                    rid, erd_str(erd), sz, d.hex(' '))
-        elif cmd == 0xA3:
-            if len(payload) >= 1:
-                rid = payload[0]
-                return 'req_id=0x{:02X}'.format(rid)
-        elif cmd == 0xA4:
-            if len(payload) >= 2:
-                rid = payload[0]
-                st = payload[1]
-                if st == 0x00:
-                    tn = 'initial'
-                elif st == 0x01:
-                    tn = 'keep-alive'
-                else:
-                    tn = '0x{:02X}'.format(st)
-                return 'req_id=0x{:02X} type={}'.format(rid, tn)
-        elif cmd == 0xA5:
-            if len(payload) >= 1:
-                rid = payload[0]
-                return 'req_id=0x{:02X}'.format(rid)
+        if cmd in (0xA0, 0xA2):
+            if n >= 3:
+                erd = (p[1] << 8) | p[2]
+        elif cmd in (0xA1, 0xA3):
+            if n >= 4:
+                erd = (p[2] << 8) | p[3]
         elif cmd == 0xA6:
-            if len(payload) >= 4:
-                rid = payload[0]
-                erd = (payload[1] << 8) | payload[2]
-                sz = payload[3]
-                d = payload[4:] if len(payload) > 4 else b''
-                return 'req_id=0x{:02X} {} size={} data={}'.format(
-                    rid, erd_str(erd), sz, d.hex(' '))
-        elif cmd == 0xA7:
-            if len(payload) >= 1:
-                rid = payload[0]
-                return 'req_id=0x{:02X}'.format(rid)
-        elif cmd == 0xA8:
-            if len(payload) >= 1:
-                rid = payload[0]
-                return 'req_id=0x{:02X}'.format(rid)
-        elif cmd == 0xF0:
-            if len(payload) >= 3:
-                cnt = payload[0]
-                erd = (payload[1] << 8) | payload[2]
-                if len(payload) >= 4:
-                    sz = payload[3]
-                    d = payload[4:] if len(payload) > 4 else b''
-                    return 'count={} {} size={} data={}'.format(
-                        cnt, erd_str(erd), sz, d.hex(' '))
-                return 'count={} {}'.format(cnt, erd_str(erd))
-        elif cmd == 0xF1:
-            if len(payload) >= 4:
-                cnt = payload[0]
-                erd = (payload[1] << 8) | payload[2]
-                sz = payload[3]
-                d = payload[4:] if len(payload) > 4 else b''
-                return 'count={} {} size={} data={}'.format(
-                    cnt, erd_str(erd), sz, d.hex(' '))
+            if n >= 5:
+                erd = (p[3] << 8) | p[4]
+        elif cmd in (0xF0, 0xF1):
+            if n >= 3:
+                erd = (p[1] << 8) | p[2]
 
-        if payload:
-            return 'payload={}'.format(payload.hex(' '))
-        return None
+        if erd is not None:
+            return 'ERD={}'.format(self._erd_value(erd))
+        return ''
+
+    @staticmethod
+    def _read_result(r):
+        name = READ_RESULTS.get(r)
+        return '0x{:02X} ({})'.format(r, name) if name else '0x{:02X}'.format(r)
+
+    @staticmethod
+    def _write_result(r):
+        name = WRITE_RESULTS.get(r)
+        return '0x{:02X} ({})'.format(r, name) if name else '0x{:02X}'.format(r)
+
+    @staticmethod
+    def _subscribe_result(r):
+        name = SUBSCRIBE_RESULTS.get(r)
+        return '0x{:02X} ({})'.format(r, name) if name else '0x{:02X}'.format(r)
+
+    @staticmethod
+    def _subscribe_type(t):
+        if t == 0x00:
+            return 'Type add subscription'
+        if t == 0x01:
+            return 'Type retain subscription'
+        return 'Type 0x{:02X}'.format(t)
