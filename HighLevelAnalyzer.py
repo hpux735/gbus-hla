@@ -212,6 +212,8 @@ class GbusHLA(HighLevelAnalyzer):
         if detail:
             cmd_label += ' {}'.format(detail)
 
+        print(cmd_label)
+
         frames.append(AnalyzerFrame('stx', self._stx_start, self._stx_end,
                                     {'value': '0xE2'}))
         frames.append(AnalyzerFrame('dest', times[0][0], times[0][1],
